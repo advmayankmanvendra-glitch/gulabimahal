@@ -46,8 +46,17 @@ Send dates, number of guests and a preferred room on WhatsApp or by email. The t
 - [Home in Markdown](https://gi24x7.in/index.md): the full homepage as plain Markdown
 - [About us](https://gi24x7.in/about.html): the house, its heritage and how we host
 - [Contact](https://gi24x7.in/contact.html): phone, WhatsApp, email, address and directions
-- [Terms and privacy](https://gi24x7.in/terms.html): how enquiries work and what happens to your details
+- [Hindi version / हिन्दी](https://gi24x7.in/hi.html): the main page in Hindi
+- [My booking](https://gi24x7.in/my-booking.html): see, change or cancel a booking
+- [Terms and privacy](https://gi24x7.in/terms.html): how bookings and enquiries work and what happens to your details
 - [Illustrated map of Varanasi](https://gi24x7.in/images/varanasi-guide.svg)
+
+## Varanasi guides
+
+- [The Ganga aarti in Varanasi](https://gi24x7.in/ganga-aarti.html): Dashashwamedh, Assi Ghat and watching from a boat
+- [Dev Deepawali](https://gi24x7.in/dev-deepawali.html): the Kartik Purnima festival of lamps; 13 November 2027
+- [A day trip to Sarnath](https://gi24x7.in/sarnath.html): Dhamek Stupa, the ruins and the museum
+- [How to reach Gulabi Mahal](https://gi24x7.in/how-to-reach.html): from the airport and railway stations
 
 ## Optional
 

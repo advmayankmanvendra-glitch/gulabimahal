@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gi24x7.in/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://gi24x7.in/hi.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://gi24x7.in/about.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://gi24x7.in/contact.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://gi24x7.in/guides.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gi24x7.in/ganga-aarti.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gi24x7.in/dev-deepawali.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gi24x7.in/sarnath.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gi24x7.in/how-to-reach.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gi24x7.in/my-booking.html</loc><lastmod>2026-12-21</lastmod><priority>0.4</priority></url>
   <url><loc>https://gi24x7.in/terms.html</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority></url>
   <url><loc>https://gi24x7.in/llms.txt</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
   <url><loc>https://gi24x7.in/index.md</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>

@@ -2,7 +2,7 @@
 
 > A heritage stay in a family home in the old lanes behind Assi Ghat, Varanasi, about 200 m from the Ganga. Five heritage rooms gather around an open courtyard, and only a few guests stay at a time.
 
-Website: https://gi24x7.in/ · [About us](https://gi24x7.in/about.html) · [Contact](https://gi24x7.in/contact.html) · [Terms and privacy](https://gi24x7.in/terms.html)
+Website: https://gi24x7.in/ · [About us](https://gi24x7.in/about.html) · [Contact](https://gi24x7.in/contact.html) · [Varanasi guides](https://gi24x7.in/guides.html) · [हिन्दी](https://gi24x7.in/hi.html) · [My booking](https://gi24x7.in/my-booking.html) · [Terms and privacy](https://gi24x7.in/terms.html)
 
 ## Our story
 

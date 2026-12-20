@@ -7,6 +7,9 @@
 <meta name="claude:search" content="A hotel website for a heritage stay near Assi Ghat in Varanasi, with rooms, the building's story, experiences on the Ganga, distances to landmarks, guest questions and answers, a chat assistant that answers questions and plans a stay, and an enquiry form that sends the request to the team and prepares a WhatsApp or email message. Rose pink and marigold colours with an animated pink Ganga aarti scene at dusk.">
 <meta name="description" content="Gulabi Mahal is a heritage stay in the old lanes behind Assi Ghat, Varanasi: a family home of lime-plaster arches and a quiet courtyard, about 200 m from the Ganga.">
 <link rel="canonical" href="https://gi24x7.in/">
+<link rel="alternate" hreflang="en" href="https://gi24x7.in/">
+<link rel="alternate" hreflang="hi" href="https://gi24x7.in/hi.html">
+<link rel="alternate" hreflang="x-default" href="https://gi24x7.in/">
 <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <meta property="og:type" content="website"><meta property="og:title" content="Gulabi Mahal · A Heritage Stay at Assi Ghat, Varanasi"><meta property="og:url" content="https://gi24x7.in/"><meta property="og:image" content="https://gi24x7.in/images/concepts/ganga-dusk.webp">
@@ -253,7 +256,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
 .bk-room .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--soft)}.bk-room[aria-checked=true] .dot{border:6px solid var(--gold)}
 .bk-room b{display:block}.bk-room small{color:var(--soft)}.bk-room .st{font-size:14px;font-weight:700;text-align:right}.bk-room .st.ok{color:#2f8a4e}.bk-room .st.no{color:#c0392b}
 .bk-card{background:var(--pink);border-radius:14px;padding:12px 16px;margin-bottom:14px;line-height:1.6}
-.bk-fine{font-size:14px;color:var(--soft);margin:12px 0 0}
+.bk-ref{font-size:18px;margin:0 0 6px}.bk-ref b{letter-spacing:.06em;color:var(--rose)}.bk-fine{font-size:14px;color:var(--soft);margin:12px 0 0}
 .bk-msg{white-space:pre-wrap;font:14px/1.5 Mukta,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:200px;overflow:auto}
 @media(max-width:560px){.bk-room{grid-template-columns:auto 1fr}.bk-room .st{grid-column:2;text-align:left}}
 .kashi{margin:0;cursor:pointer;border-radius:8px;outline-offset:4px}
@@ -295,7 +298,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
 .exps article:hover .experience-photo img,.tl li:hover .moment-photo img{transform:scale(1.035)}
 .moment-photo .moment-label{position:absolute;left:14px;bottom:12px;border:1px solid #ffffff50;border-radius:30px;padding:3px 13px;background:#2a0f1be6;color:#fff3de;font-size:14px;font-weight:700}
 .tl{gap:22px}.tl .txt{padding:22px}.tl h3{line-height:1.3}.tl li{border:1px solid var(--line)}
-.art-note{font-size:13px;color:var(--soft);margin-top:18px}.exp .art-note{color:#e5bdca}
+.art-note{font-size:13px;color:var(--soft);margin-top:18px}.exp .art-note{color:#e5bdca}.exp .art-note a{color:#f6c35a}
 .ghatmap{grid-template-columns:1fr;gap:32px}.map-heading{max-width:760px}.map-heading .eyebrow,.story .eyebrow,.rooms .eyebrow,.exp .eyebrow,.enq .eyebrow{color:var(--rose);letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700}
 .map-frame{overflow:auto;border-radius:24px;border:1px solid #c8a781;background:#fbf2df;box-shadow:0 18px 60px #5c0f2d12}
 #ghatMap{min-width:720px;border-radius:0}#ghatMap svg{display:block;width:100%;height:auto}
@@ -322,7 +325,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
       Gulabi Mahal
     </a>
     <nav aria-label="Main">
-      <a href="#story">Our story</a><a href="#rooms">Heritage rooms</a><a href="#experiences">Experiences</a><a href="#location">Location</a><a href="#gallery">Around the ghats</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+      <a href="#story">Our story</a><a href="#rooms">Heritage rooms</a><a href="#experiences">Experiences</a><a href="#location">Location</a><a href="#gallery">Around the ghats</a><a href="#faq">Questions</a><a href="#contact">Contact</a><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a>
     </nav>
     <a class="btn" href="#contact">Plan your stay</a>
   </div>
@@ -392,7 +395,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
     <p class="eyebrow">Experiences</p>
     <h2>Meet Kashi slowly</h2>
     <p class="lede">The old city is best discovered with someone who knows it. Ask at the desk, or add a note to your enquiry, and we will arrange it before you arrive.</p>
-    <div class="exps" id="expGrid"></div><p class="art-note">Illustrative scenes inspired by Varanasi.</p>
+    <div class="exps" id="expGrid"></div><p class="art-note">Illustrative scenes inspired by Varanasi.</p><p class="art-note">Planning around the river? Read our guides to the <a href="ganga-aarti.html">Ganga aarti</a>, <a href="dev-deepawali.html">Dev Deepawali</a>, <a href="sarnath.html">Sarnath</a> and <a href="how-to-reach.html">how to reach us</a>.</p>
   </div>
 </section>
 
@@ -547,7 +550,9 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
   </section>
   <section class="bk-pane" data-pane="4" hidden aria-live="polite">
     <h3 id="bDoneTitle"></h3>
+    <p class="bk-ref">Your booking reference: <b id="bRef"></b></p>
     <p id="bDoneText"></p>
+    <p class="bk-fine">Keep this reference. You can see, change or cancel your booking on <a href="my-booking.html">My booking</a>.</p>
     <pre id="bMsg" class="bk-msg"></pre>
     <div class="bk-acts"><a class="btn" id="bWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost" id="bMail" href="#">Send by email</a></div>
   </section>
@@ -557,7 +562,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
   <div class="wrap">
     <div><b>Gulabi Mahal Heritage Stay</b><br>A family home in the old lanes of Assi<br>B1/184, Assi Ghat, Varanasi</div>
     <div><a href="https://wa.me/917525033563">WhatsApp +91 75250 33563</a></div>
-    <nav class="flinks" aria-label="About this site"><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="terms.html">Terms and privacy</a></nav>
+    <nav class="flinks" aria-label="About this site"><a href="about.html">About us</a><a href="guides.html">Varanasi guides</a><a href="contact.html">Contact</a><a href="my-booking.html">My booking</a><a href="terms.html">Terms and privacy</a></nav>
     <div>&copy; <span id="yr">2026</span> Gulabi Mahal</div>
   </div>
 </footer>
@@ -974,18 +979,21 @@ else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
    const r=rooms.find(x=>x.id===B.room),L=live(),n=nightsOf(B.a,B.b);
    $('bSum3').innerHTML='';[['Stay',sumLine()],['Room',r?r.name:'Any room'],['Rate',L&&L.nightly_rate?`${inr(L.nightly_rate)} per night, about ${inr(L.nightly_rate*n)} in all (confirmed by our team)`:r?`From ${inr(r.from)} per night, from ${inr(r.from*n)} for ${n} night${n>1?'s':''}. Our team confirms the rate for your dates; festival dates cost more.`:'Our team will suggest a room and confirm the rate for your dates']].forEach(([k,v])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=k+': ';d.append(b,v);$('bSum3').append(d)});
    ['bName','bPhone','bEmail','bNote'].forEach(id=>{const f={bName:'fName',bPhone:'fPhone',bEmail:'fEmail'}[id];if(f&&!$(id).value)$(id).value=$(f).value});step(3)});
+ const newRef=a=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(4));return 'GM-'+a.slice(2).replace(/-/g,'')+'-'+[...r].map(x=>c[x%c.length]).join('')};
  const bookText=s=>{const n=nightsOf(s.a,s.b),r=rooms.find(x=>x.id===s.room),L=live();
-   const l=['Namaste, I would like to book a stay at Gulabi Mahal.','',`Name: ${s.name}`,`Phone: ${s.phone}`];if(s.email)l.push(`Email: ${s.email}`);
+   const l=['Namaste, I would like to book a stay at Gulabi Mahal.','',`Booking reference: ${s.ref}`,`Name: ${s.name}`,`Phone: ${s.phone}`];if(s.email)l.push(`Email: ${s.email}`);
    l.push(`Dates: ${nice(s.a)} to ${nice(s.b)} (${n} night${n>1?'s':''})`,`Guests: ${s.guests}`,`Room: ${r?r.name:'Any room'}`);
    if(L&&L.nightly_rate)l.push(`Rate shown online: ${inr(L.nightly_rate)} per night`);else if(r)l.push(`Starting rate shown online: from ${inr(r.from)} per night`);if(s.arrival)l.push(`Arrival: ${s.arrival}`);if(s.note)l.push(`Requests: ${s.note}`);
    l.push('','Please confirm availability and the rate.');return l.join('\n')};
  $('bSend').addEventListener('click',async()=>{const s={name:$('bName').value.trim(),phone:$('bPhone').value.trim(),email:$('bEmail').value.trim(),a:B.a,b:B.b,guests:B.guests,room:B.room,arrival:$('bArr').value.trim(),note:$('bNote').value.trim()};
    const miss=[];if(!s.name)miss.push('your name');if(!s.phone)miss.push('a phone number');if(miss.length){$('bErr3').textContent='Please add '+miss.join(' and ')+'.';return}
    if(s.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)){$('bErr3').textContent='Please check the email address.';return}
-   $('bErr3').textContent='';const btn=$('bSend');btn.disabled=true;btn.textContent='Sending...';
+   $('bErr3').textContent='';const btn=$('bSend');btn.disabled=true;btn.textContent='Sending...';s.ref=newRef(s.a);
    const t=bookText(s),L=live();
-   const ok=await toCrm({...s,via:'booking-form',kind:'booking',text:t,meta:{intent:'booking_request',nights:nightsOf(s.a,s.b),arrival:s.arrival||undefined,availability:B.avail?'live':'on_request',rate_shown:L&&L.nightly_rate?L.nightly_rate:undefined}});
+   const ok=await toCrm({...s,via:'booking-form',kind:'booking',text:t,meta:{intent:'booking_request',booking_ref:s.ref,nights:nightsOf(s.a,s.b),arrival:s.arrival||undefined,availability:B.avail?'live':'on_request',rate_shown:L&&L.nightly_rate?L.nightly_rate:undefined}});
    btn.disabled=false;btn.textContent='Request booking';
+   try{const L=JSON.parse(localStorage.getItem('gmBookings')||'[]');L.unshift({ref:s.ref,a:s.a,b:s.b,guests:s.guests,room:s.room,status:ok?'Request sent':'Not sent yet',sent:new Date().toISOString()});localStorage.setItem('gmBookings',JSON.stringify(L.slice(0,10)))}catch(_){}
+   $('bRef').textContent=s.ref;
    $('bDoneTitle').textContent=ok?'Booking request received':'Almost done: send your request';
    $('bDoneText').textContent=ok?'Thank you. Our team will confirm availability and the rate on WhatsApp or email. Your stay is booked once they confirm it. For the quickest reply, you can also send it on WhatsApp.':'We could not reach our booking desk just now. Send this request on WhatsApp or by email and our team will confirm it with you.';
    $('bMsg').textContent=t;$('bWa').href=waUrl(t);$('bMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Booking request: '+nice(s.a)+' to '+nice(s.b))+'&body='+encodeURIComponent(t);step(4)});

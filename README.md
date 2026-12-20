@@ -64,3 +64,24 @@ GET https://api.gi24x7.in/api/public/stays/availability?property=gulabimahal&che
 ```
 
 Room ids: ganga, court, banaras, deluxe, family. A room missing from the list, or with `available:false`, is shown as not available. `nightly_rate` is optional. Any error or timeout (6 s) falls back to starting rates. The site's origin must be in the CRM's ALLOWED_ORIGINS.
+
+## Guides, Hindi page and My booking (added 21 Dec 2026)
+
+- Guides: `guides.html` (index), `ganga-aarti.html`, `dev-deepawali.html` (13 Nov 2027, with Event schema), `sarnath.html`, `how-to-reach.html`. Linked from the header, footer and the Experiences section; in `sitemap.xml` and `llms.txt`.
+- Hindi: `hi.html`, with hreflang links both ways. The booking dialog and assistant stay in English; the Hindi page books through WhatsApp with a Hindi message.
+- Booking references: each booking request gets a reference like `GM-270210-ABCD` (check-in date plus 4 random letters), shown to the guest, put in the WhatsApp/email text and sent as `metadata.booking_ref`. The browser keeps the guest's last 10 requests (reference, dates, room) in localStorage for `my-booking.html`.
+
+**My booking (`my-booking.html`), passwordless.** Until the CRM opens the routes below, the page says online sign-in is not open yet and offers change/add/cancel as ready-made WhatsApp messages, plus the requests sent from this browser. The GI EVENTS CRM today has an emailed sign-in link and Google sign-in for its own My Event portal (cookie scoped to `/api/customer`, links landing on the GI site), but no stay bookings, no WhatsApp codes and no change/cancel. Routes the CRM would need (all JSON, `property: "gulabimahal"`, rate-limited, codes stored hashed):
+
+```
+GET  /api/public/stays/sign-in                      -> {open:true|false}
+POST /api/public/stays/sign-in/start      {contact, channel:"email"|"whatsapp"} -> {token, sent_to (masked)}
+POST /api/public/stays/sign-in/verify     Bearer token, {code}                  -> {session}
+POST /api/public/stays/sign-in/reference  {reference, phone}                    -> {session}
+GET  /api/public/stays/bookings           Bearer session -> {bookings:[{reference,status,status_label,check_in,check_out,guests,room,can_change,can_cancel}]}
+POST /api/public/stays/bookings/:ref/change  Bearer session, {check_in, check_out, note}
+POST /api/public/stays/bookings/:ref/cancel  Bearer session, {}
+POST /api/public/stays/sign-out           Bearer session
+```
+
+Changes and cancellations are requests the team confirms; 401 sends the guest back to sign-in. The session token lives in sessionStorage only.

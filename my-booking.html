@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My booking · Gulabi Mahal Heritage Stay</title>
+<meta name="description" content="See, change or cancel your booking at Gulabi Mahal Heritage Stay, Varanasi. Sign in with a one-time code or your booking reference.">
+<link rel="canonical" href="https://gi24x7.in/my-booking.html">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<style>.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.btn.ghost{background:transparent;color:var(--rose);box-shadow:inset 0 0 0 2px var(--rose)}button.btn{border:0;font:700 16px Mukta,sans-serif;cursor:pointer}
+form label{display:grid;gap:4px;font-weight:600;font-size:15px}input,select{font:16px Mukta,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}.mini .full{grid-column:1/-1}
+.note{color:var(--soft)}.note.bad{color:#c0392b;font-weight:600}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gotu&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#2a0f1b,#fbe9ee);--soft:light-dark(#6b4352,#d9b3c0);--bg:light-dark(#fff6f8,#1d0a12);--card:light-dark(#fff,#2a1019);--rose:light-dark(#9b1f4c,#f28aa8);--deep:#5c0f2d;--gold:#f2a516;--line:light-dark(#f0d3dc,#4a2230)}
+*{box-sizing:border-box}body{margin:0;font:18px/1.7 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--rose)}h1,h2{font-family:Gotu,Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(34px,5vw,52px);margin:.2em 0 .3em}h2{font-size:26px;margin:1.6em 0 .4em}
+header,footer{background:var(--deep);color:#fde4ea;padding:16px max(5vw,16px)}header a,footer a{color:#fff;text-decoration:none}header .w,footer .w{max-width:960px;margin:auto;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.logo{font-family:Gotu,serif;font-size:22px}main{max-width:760px;margin:auto;padding:48px max(5vw,16px) 64px}.eyebrow{color:var(--rose);letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700;margin:0}
+.lede{font-size:20px;color:var(--soft)}.btn{display:inline-block;background:var(--gold);color:#2a0f1b;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;margin:6px 8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:12px 0}ul{padding-left:22px}footer nav{display:flex;gap:18px;flex-wrap:wrap}small{color:var(--soft)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gi24x7.in/my-booking.html#webpage","url":"https://gi24x7.in/my-booking.html","name":"My booking · Gulabi Mahal Heritage Stay","description":"See, change or cancel your booking at Gulabi Mahal Heritage Stay, Varanasi. Sign in with a one-time code or your booking reference.","isPartOf":{"@id":"https://gi24x7.in/#website"},"about":{"@id":"https://gi24x7.in/#hotel"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gi24x7.in/"},{"@type":"ListItem","position":2,"name":"My booking","item":"https://gi24x7.in/my-booking.html"}]},{"@type":"LodgingBusiness","@id":"https://gi24x7.in/#hotel","name":"Gulabi Mahal Heritage Stay","url":"https://gi24x7.in/","telephone":"+91-7525033563","email":"gulabimahalguesthouse@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B1/184, Assi Ghat","addressLocality":"Varanasi","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"sameAs":["https://gulabimahal.com/"]}]}
+</script>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="./">Gulabi Mahal</a><nav aria-label="Main"><a href="./#rooms">Heritage rooms</a> · <a href="guides.html">Varanasi guides</a> · <a href="./#contact">Plan your stay</a> · <a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></nav></div></header>
+<main>
+<p class="eyebrow">My booking</p>
+<h1>Manage your stay</h1>
+<p class="lede">See your booking, change your dates, add a request or cancel. No password needed.</p>
+<section id="signin" hidden>
+ <h2>Sign in with a one-time code</h2>
+ <form id="codeForm" class="grid2"><label>Email or WhatsApp number<input id="contact" autocomplete="email"></label><label id="codeRow" hidden>Code<input id="code" inputmode="numeric" autocomplete="one-time-code"></label><button class="btn" id="codeBtn" type="submit">Send me a code</button></form>
+ <h2>Or use your booking reference</h2>
+ <form id="refForm" class="grid2"><label>Booking reference<input id="ref" placeholder="GM-270210-ABCD"></label><label>Phone number used to book<input id="refPhone" type="tel" autocomplete="tel"></label><button class="btn" type="submit">Find my booking</button></form>
+ <p id="inMsg" class="note" role="alert"></p>
+</section>
+<section id="mine" hidden><h2>Your bookings</h2><div id="mineList"></div><p class="note">Changes and cancellations are requests: our team confirms them with you on WhatsApp or email.</p><button class="btn ghost" id="signOut" type="button">Sign out</button></section>
+<section id="closed" hidden>
+ <div class="card"><b>Online sign-in is not open yet.</b><br>Until it is, our team manages bookings on WhatsApp. Choose what you need and we will open WhatsApp with your message ready.</div>
+ <form id="manualForm" class="grid2"><label>Booking reference<input id="mRef" placeholder="GM-270210-ABCD"></label><label>I would like to<select id="mKind"><option value="view">See my booking</option><option value="change">Change my dates</option><option value="add">Add a request</option><option value="cancel">Cancel my booking</option></select></label><button class="btn" type="submit">Continue on WhatsApp</button></form>
+</section>
+<h2>Requests sent from this browser</h2>
+<div id="localList"></div>
+<p class="note">This list is kept only in this browser so you can find your reference again. A stay is booked once our team confirms it.</p>
+
+</main>
+<footer><div class="w"><div><b>Gulabi Mahal Heritage Stay</b><br>B1/184, Assi Ghat, Varanasi</div><nav aria-label="About this site"><a href="./">Home</a><a href="about.html">About us</a><a href="guides.html">Varanasi guides</a><a href="contact.html">Contact</a><a href="my-booking.html">My booking</a><a href="terms.html">Terms and privacy</a></nav></div></footer>
+<script>
+{const API='https://api.gi24x7.in',P='gulabimahal',WA='917525033563',$=i=>document.getElementById(i);
+ const ROOMS={ganga:'Ganga Heritage Chamber',court:'Royal Courtyard Suite',banaras:'Banaras Heritage Chamber',deluxe:'Deluxe Heritage Suite',family:'Traditional Family Chamber'};
+ const nice=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+ const el=(t,a={},...c)=>{const e=document.createElement(t);Object.entries(a).forEach(([k,v])=>k==='class'?e.className=v:e.setAttribute(k,v));e.append(...c);return e};
+ const call=async(path,body,tok)=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
+   try{const r=await fetch(API+path,{method:body?'POST':'GET',signal:ctl.signal,headers:{...(body?{'Content-Type':'application/json'}:{}),...(tok?{Authorization:'Bearer '+tok}:{})},body:body?JSON.stringify({property:P,...body}):undefined});
+     clearTimeout(tm);const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,j}}catch(_){return{ok:false,status:0,j:{}}}};
+ const msg=(id,t,bad)=>{const m=$(id);m.textContent=t;m.className='note'+(bad?' bad':'')};
+ /* Requests sent from this browser (kept only here, so a guest can find their reference again). */
+ const local=()=>{try{return JSON.parse(localStorage.getItem('gmBookings')||'[]')}catch(_){return[]}};
+ const waActions=b=>{const ref=b.reference||b.ref,line=`booking ${ref} (${nice(b.check_in||b.a)} to ${nice(b.check_out||b.b)})`;
+   return el('div',{class:'acts'},el('a',{class:'btn',href:wa(`Namaste, I would like to change the dates of my ${line}. New dates: `),target:'_blank',rel:'noopener'},'Change dates'),
+     el('a',{class:'btn ghost',href:wa(`Namaste, I would like to add a request to my ${line}: `),target:'_blank',rel:'noopener'},'Add a request'),
+     el('a',{class:'btn ghost',href:wa(`Namaste, I would like to cancel my ${line}.`),target:'_blank',rel:'noopener'},'Cancel'))};
+ const card=(b,acts)=>el('div',{class:'card'},el('b',{},(b.reference||b.ref)+' · '+(b.status_label||b.status||'Request sent')),el('br'),
+   `${nice(b.check_in||b.a)} to ${nice(b.check_out||b.b)} · ${b.guests} guest${String(b.guests)==='1'?'':'s'} · ${ROOMS[b.room]||b.room_name||'Any room'}`,acts);
+ const showLocal=()=>{const L=local();$('localList').replaceChildren(...(L.length?L.map(b=>card(b,waActions(b))):[el('p',{},'No booking requests have been sent from this browser.')]))};
+ /* Signed in through the CRM: the guest's bookings, with change and cancel requests the team confirms. */
+ let TOK=sessionStorage.getItem('gmStayTok')||'';
+ const doAct=async(ref,kind,body)=>{const r=await call(`/api/public/stays/bookings/${encodeURIComponent(ref)}/${kind}`,body,TOK);
+   return r.ok?'Sent. Our team will confirm on WhatsApp or email.':(r.j.error||'That could not be sent just now. Please use WhatsApp.')};
+ const liveActions=b=>{const box=el('div',{}),out=el('p',{class:'note','aria-live':'polite'});
+   const f=el('form',{class:'mini',hidden:''},el('label',{},'New check-in',el('input',{type:'date',name:'a',value:b.check_in})),el('label',{},'New check-out',el('input',{type:'date',name:'b',value:b.check_out})),
+     el('label',{class:'full'},'Request or note',el('input',{name:'note'})),el('button',{class:'btn',type:'submit'},'Send change request'));
+   f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);if(d.get('b')<=d.get('a')){out.textContent='Check-out must be after check-in.';return}
+     out.textContent=await doAct(b.reference,'change',{check_in:d.get('a'),check_out:d.get('b'),note:d.get('note')})});
+   const bChange=el('button',{class:'btn',type:'button'},'Change dates or add a request');bChange.onclick=()=>f.hidden=!f.hidden;
+   const bCancel=el('button',{class:'btn ghost',type:'button'},'Cancel booking');bCancel.onclick=async()=>{if(bCancel.dataset.sure){out.textContent=await doAct(b.reference,'cancel',{});return}
+     bCancel.dataset.sure='1';bCancel.textContent='Select again to confirm cancelling';};
+   const acts=el('div',{class:'acts'});if(b.can_change!==false)acts.append(bChange);if(b.can_cancel!==false)acts.append(bCancel);box.append(acts,f,out);return box};
+ const loadBookings=async()=>{const r=await call('/api/public/stays/bookings',null,TOK);
+   if(r.status===401){TOK='';sessionStorage.removeItem('gmStayTok');return start()}
+   if(!r.ok){msg('inMsg','Your bookings could not be loaded just now. Please try again, or message us on WhatsApp.',1);return}
+   $('signin').hidden=true;$('mine').hidden=false;const B=r.j.bookings||[];
+   $('mineList').replaceChildren(...(B.length?B.map(b=>card(b,liveActions(b))):[el('p',{},'We could not find bookings for these details yet. A new request appears once our team has entered it.')]))};
+ $('signOut').onclick=async()=>{await call('/api/public/stays/sign-out',{},TOK);TOK='';sessionStorage.removeItem('gmStayTok');location.reload()};
+ /* Sign in: a one-time code by WhatsApp or email, or the booking reference with the phone number. */
+ let pending='';
+ $('codeForm').addEventListener('submit',async e=>{e.preventDefault();const c=$('contact').value.trim();if(!c){msg('inMsg','Please enter your email or WhatsApp number.',1);return}
+   if(!pending){const r=await call('/api/public/stays/sign-in/start',{contact:c,channel:/@/.test(c)?'email':'whatsapp'});
+     if(!r.ok){msg('inMsg',r.j.error||'We could not send a code just now.',1);return}
+     pending=r.j.token;$('codeRow').hidden=false;$('codeBtn').textContent='Sign in';$('code').focus();msg('inMsg',`We sent a one-time code to ${r.j.sent_to||c}. It works once, for a few minutes.`);return}
+   const r=await call('/api/public/stays/sign-in/verify',{code:$('code').value.trim()},pending);
+   if(!r.ok||!r.j.session){msg('inMsg',r.j.error||'That code did not work. Check it and try again.',1);return}
+   TOK=r.j.session;sessionStorage.setItem('gmStayTok',TOK);loadBookings()});
+ $('refForm').addEventListener('submit',async e=>{e.preventDefault();const ref=$('ref').value.trim().toUpperCase(),ph=$('refPhone').value.trim();
+   if(!ref||!ph){msg('inMsg','Please enter your booking reference and phone number.',1);return}
+   const r=await call('/api/public/stays/sign-in/reference',{reference:ref,phone:ph});
+   if(!r.ok||!r.j.session){msg('inMsg',r.j.error||'We could not find a booking with those details.',1);return}
+   TOK=r.j.session;sessionStorage.setItem('gmStayTok',TOK);loadBookings()});
+ const start=async()=>{showLocal();const r=await call('/api/public/stays/sign-in');
+   if(r.ok&&r.j.open){$('signin').hidden=false;$('closed').hidden=true;if(TOK)loadBookings()}else{$('signin').hidden=true;$('closed').hidden=false}};
+ $('manualForm').addEventListener('submit',e=>{e.preventDefault();const ref=$('mRef').value.trim()||'(my reference)',k=$('mKind').value;
+   const t={change:`Namaste, I would like to change the dates of my booking ${ref}. New dates: `,add:`Namaste, I would like to add a request to my booking ${ref}: `,cancel:`Namaste, I would like to cancel my booking ${ref}.`,view:`Namaste, could you share the details of my booking ${ref}?`}[k];
+   window.open(wa(t),'_blank','noopener')});
+ start()}
+</script>
+</body>
+</html>
