@@ -235,11 +235,16 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
 #askTip[hidden]{display:none}
 #askTip button{border:0;background:none;color:inherit;font:15px/1.4 Mukta,sans-serif;text-align:left;cursor:pointer;padding:8px}
 #askTip .x{font-size:22px;line-height:1;min-width:36px;min-height:36px}
-.kashi{margin:0}
-.kashi summary{cursor:pointer;font-weight:700;color:var(--rose);min-height:32px}
-:root[data-theme=dark] .kashi summary{color:#f59ab6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kashi summary{color:#f59ab6}}
-.kashi p{margin:.6em 0 0;font-size:15px}
+.kashi{margin:0;cursor:pointer;border-radius:8px;outline-offset:4px}
+.kashi .kb{max-height:3em;overflow:hidden;line-height:1.5;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);transition:max-height .35s ease}
+.kashi.open .kb{max-height:120em;-webkit-mask-image:none;mask-image:none}
+.kashi .kb b{display:block;color:var(--rose)}
+:root[data-theme=dark] .kashi .kb b,:root[data-theme=dark] .kashi .kh{color:#f59ab6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kashi .kb b,:root:not([data-theme=light]) .kashi .kh{color:#f59ab6}}
+.kashi p{margin:0 0 .6em}.kashi p:last-child{margin:0}
+.kashi .kh{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--rose)}
+.kashi .kh::after{content:' \25BE'}.kashi.open .kh::after{content:' \25B4'}
+@media(prefers-reduced-motion:reduce){.kashi .kb{transition:none}}
 #ask .foot{font-size:12px;color:var(--soft);padding:0 16px 10px;margin:0;max-width:none}#ask .powered{display:block;margin-top:4px;font-weight:600;letter-spacing:.02em}#ask .powered a{color:var(--rose);text-decoration:none}#ask .powered a:hover{text-decoration:underline}
 
 /* Generated heritage artwork, with gently flickering diya flames. */
@@ -794,10 +799,20 @@ const HERITAGE=[
  'Staying in one means living with the architecture as it was made: thick walls of traditional materials, arches, courtyards and carved wood, with modern comforts added around them. Because the rooms were built by hand, no two are quite the same in shape or size.',
  'Heritage homes are usually small and personal. You are looked after by the family or a small team who know the neighbourhood, and you feel the city around you rather than watching it from a tower.',
  'At Gulabi Mahal that means walls of surkhi mortar and chuna lime plaster that keep the rooms cool, arched rooms around a central courtyard, and a family home that has opened its doors to a few guests at a time.'];
-const fold=(title,paras)=>{const d=document.createElement('details'),s=document.createElement('summary');d.className='kashi';s.textContent=title;d.append(s,...paras.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));return d};
-const greet=()=>{const d=fold('About Varanasi and its heritage',KASHI);
-  say('bot','Namaste, and welcome to Gulabi Mahal, a heritage home in the old lanes of Assi! I am here to help you plan your stay. Ask me about the rooms, how to reach us, boat rides or the aarti, or let me put your dates together for our team.');
-  say('bot','',null,d);
+/* Greeting bubbles: each shows two lines, opens fully on click (or Enter/Space), and folds again on the next click. */
+const fold=(title,paras)=>{const d=document.createElement('div'),b=document.createElement('div'),h=document.createElement('span');
+  d.className='kashi';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-expanded','false');b.className='kb';
+  if(title){const t=document.createElement('b');t.textContent=title;b.append(t)}
+  b.append(...paras.map(x=>{const p=document.createElement('p');p.textContent=x;return p}));
+  h.className='kh';h.setAttribute('aria-hidden','true');h.textContent='Read more';d.append(b,h);
+  d.setAttribute('aria-label',(title||paras[0].slice(0,60))+'. Select to read more');
+  const tog=()=>{const o=d.classList.toggle('open');d.setAttribute('aria-expanded',o);h.textContent=o?'Show less':'Read more';
+    d.setAttribute('aria-label',(title||paras[0].slice(0,60))+(o?'. Select to fold':'. Select to read more'))};
+  d.addEventListener('click',e=>{if(!e.target.closest('a'))tog()});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  return d};
+const greet=()=>{
+  say('bot','',null,fold('',['Namaste, and welcome to Gulabi Mahal, a heritage home in the old lanes of Assi! I am here to help you plan your stay. Ask me about the rooms, how to reach us, boat rides or the aarti, or let me put your dates together for our team.']));
+  say('bot','',null,fold('About Varanasi and its heritage',KASHI));
   say('bot','',null,fold('What is a heritage stay?',HERITAGE));chips()};
 const open=(auto)=>{panel.hidden=false;openBtn.setAttribute('aria-expanded','true');
   if(!log.childElementCount){greet();if(live&&live.restore){delete live.restore;note('Your chat with our team:');bar();loop()}}
