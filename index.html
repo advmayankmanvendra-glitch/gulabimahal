@@ -145,6 +145,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 footer a{color:#fff}
 .noimg img{display:none}
 
+/* a day at Gulabi Mahal */
+.day{background:linear-gradient(180deg,var(--bg),var(--pink))}
+.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.tl li{flex:0 0 82%;scroll-snap-align:start}}
+.tl li{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tl .sky{position:relative;height:92px}
+.tl .sky svg{position:absolute;inset:0;width:100%;height:100%}
+.tl .txt{padding:16px 20px 20px}
+.tl .when{font-weight:700;font-size:14px;color:var(--rose)}
+:root[data-theme=dark] .tl .when{color:#f59ab6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .when{color:#f59ab6}}
+.tl h3{font-size:20px;margin:.2em 0 .4em}
+.tl p{margin:0;font-size:16px;color:var(--soft)}
+
+/* ghats map */
+.ghatmap{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:820px){.ghatmap{grid-template-columns:1fr}}
+.ghatmap figure{margin:0}
+#ghatMap{border-radius:20px;overflow:hidden}
+#ghatMap svg{display:block;width:100%;height:auto}
+@media(max-width:600px){#ghatMap .gl{font-size:21px}#ghatMap .mlab{font-size:19px}#ghatMap .home{font-size:24px}}
+.ghatmap figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.glist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.glist li{padding-left:22px;position:relative}
+.glist li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:2px;background:var(--rose)}
+.glist li.home::before{background:var(--gold)}
+.glist b{display:block}
+.glist span{color:var(--soft);font-size:16px}
+
+/* motion: off for anyone who prefers less (see the rule near the top) */
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.55}60%{opacity:.85}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(40px)}}
+@keyframes shim{0%,100%{opacity:.35}50%{opacity:.8}}
+.diya{animation:flick 2.4s ease-in-out infinite}.diya.d2{animation-duration:3.1s}.diya.d3{animation-duration:1.9s}
+.drift{animation:drift 14s ease-in-out infinite}.drift.slow{animation-duration:20s;animation-direction:reverse}
+.shimmer{animation:shim 4s ease-in-out infinite}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+
 /* FAQ */
 .faq .wrap{max-width:900px}
 .faq details{border-bottom:1px solid var(--line);padding:4px 0}
@@ -269,12 +308,12 @@ footer a{color:#fff}
     <path d="M1300 380 L1300 350" stroke="#5c0f2d" stroke-width="3"/><path d="M1264 352 Q1300 322 1336 352Z" fill="#f2a516"/></g>
     <!-- river -->
     <rect x="0" y="462" width="1440" height="98" fill="url(#river)"/>
-    <g fill="#ffd39a" opacity=".55"><rect x="1070" y="476" width="120" height="3" rx="1.5"/><rect x="1095" y="492" width="70" height="3" rx="1.5"/><rect x="1110" y="508" width="40" height="3" rx="1.5"/></g>
+    <g fill="#ffd39a" opacity=".55" class="shimmer"><rect x="1070" y="476" width="120" height="3" rx="1.5"/><rect x="1095" y="492" width="70" height="3" rx="1.5"/><rect x="1110" y="508" width="40" height="3" rx="1.5"/></g>
     <!-- boats -->
-    <g transform="translate(380 500)"><path d="M0 0 H150 Q140 22 110 26 H40 Q10 22 0 0Z" fill="#3a0a1d"/><rect x="40" y="-22" width="60" height="22" fill="#f2a516"/><path d="M40 -22 Q70 -38 100 -22Z" fill="#e07a98"/></g>
-    <g transform="translate(860 520)"><path d="M0 0 H110 Q100 16 80 20 H30 Q8 16 0 0Z" fill="#3a0a1d"/><path d="M55 0 V-30" stroke="#3a0a1d" stroke-width="3"/></g>
+    <g class="drift"><g transform="translate(380 500)"><path d="M0 0 H150 Q140 22 110 26 H40 Q10 22 0 0Z" fill="#3a0a1d"/><rect x="40" y="-22" width="60" height="22" fill="#f2a516"/><path d="M40 -22 Q70 -38 100 -22Z" fill="#e07a98"/></g></g>
+    <g class="drift slow"><g transform="translate(860 520)"><path d="M0 0 H110 Q100 16 80 20 H30 Q8 16 0 0Z" fill="#3a0a1d"/><path d="M55 0 V-30" stroke="#3a0a1d" stroke-width="3"/></g></g>
     <!-- diyas -->
-    <g fill="#ffc86b"><circle cx="640" cy="540" r="4"/><circle cx="668" cy="532" r="4"/><circle cx="700" cy="546" r="4"/><circle cx="1240" cy="536" r="4"/><circle cx="1266" cy="548" r="4"/></g>
+    <g fill="#ffc86b"><circle class="diya" cx="640" cy="540" r="4"/><circle class="diya d2" cx="668" cy="532" r="4"/><circle class="diya d3" cx="700" cy="546" r="4"/><circle class="diya d2" cx="1240" cy="536" r="4"/><circle class="diya" cx="1266" cy="548" r="4"/></g>
   </svg>
   <div class="copy">
     <div>
@@ -331,6 +370,14 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="band day" id="day">
+  <div class="wrap">
+    <h2>A day at Gulabi Mahal</h2>
+    <p class="lede">From the first chants at Assi Ghat to the lamps of the evening aarti, the river sets the rhythm of the day. Here is one way to spend it.</p>
+    <ol class="tl" id="dayList"></ol>
+  </div>
+</section>
+
 <section class="band loc" id="location">
   <div class="wrap">
     <div>
@@ -346,6 +393,17 @@ footer a{color:#fff}
       <h3>Distances from the guest house</h3>
       <div class="dist" id="dist"></div>
       <p class="note">Approximate road distances. Taxis and autos can drop you close to the lane; we will guide you the last few metres.</p>
+    </div>
+  </div>
+  <div class="ghatmap">
+    <figure>
+      <div id="ghatMap" role="img" aria-label="A drawn map of the ghats of Varanasi along the Ganga, from Assi Ghat in the south, where Gulabi Mahal stands, north past Dashashwamedh and Manikarnika to Raj Ghat"></div>
+      <figcaption>A drawn guide, not to scale.</figcaption>
+    </figure>
+    <div>
+      <h3>Along the ghats</h3>
+      <p class="lede">More than eighty ghats line the river. These are the ones guests ask about most, from our end of the river front northwards.</p>
+      <ol class="glist" id="ghatList"></ol>
     </div>
   </div>
 </section>
@@ -693,6 +751,57 @@ openBtn.onclick=()=>{$('askTip').hidden=true;open()};
 if(live&&live.restore)open(true);$('askClose').onclick=()=>close();
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('askIn').value;$('askIn').value='';ask(q)});
+
+/* A day at Gulabi Mahal: a sky that moves from dawn to night across the cards. */
+const DAY=[
+ ['Dawn','Subah-e-Banaras','Walk a few minutes to Assi Ghat for the morning programme of chants, music and the first aarti of the day.',['#3b1e4f','#f6a46a'],.82,'sun'],
+ ['Sunrise','A boat on the Ganga','Drift north past the ghats as the light comes up, with an authorised boatman we book for you.',['#f6a46a','#ffd39a'],.55,'sun'],
+ ['Morning','Lanes and temples','Walk through the old lanes to Sankat Mochan, or further to Kashi Vishwanath with a guide.',['#ffd39a','#fde4ea'],.3,'sun'],
+ ['Midday','Cool rooms, quiet courtyard','Come back to rooms kept cool by thick lime-plaster walls while the city is at its hottest.',['#fde4ea','#f7d6df'],.12,'sun'],
+ ['Afternoon','Sarnath','Take a car about 12 km to Sarnath, where the Buddha gave his first sermon.',['#f7d6df','#f2b680'],.3,'sun'],
+ ['Sunset','The ghats at golden hour','Stroll the river front or take a second boat ride as the sun drops behind the city.',['#f2a516','#c2456e'],.66,'sun'],
+ ['Evening','Ganga aarti','Watch the aarti at Assi Ghat, or by boat at Dashashwamedh among hundreds of floating lamps.',['#9b1f4c','#3a0a1d'],.5,'diya'],
+ ['Night','Back to Gulabi Mahal','The lanes fall quiet and the courtyard is yours. Tomorrow the river starts again at dawn.',['#2a0f1b','#12060b'],.3,'moon']];
+const skyArt=([w,lab,,],i)=>{const [a,b]=DAY[i][3],h=DAY[i][4],k=DAY[i][5],y=Math.round(84-h*80),x=40+i*30;
+  const orb=k==='moon'?`<circle cx="${x}" cy="${y}" r="11" fill="#fbe9ee"/><circle cx="${x+5}" cy="${y-3}" r="10" fill="${a}"/>`:k==='diya'?`<path d="M${x-12} 70h24l-4 6h-16z" fill="#f2a516"/><path d="M${x} 46q8 10 0 22-8-12 0-22z" fill="#ffc86b"/>`:`<circle cx="${x}" cy="${y}" r="14" fill="#ffd39a"/><circle cx="${x}" cy="${y}" r="22" fill="#ffd39a" opacity=".25"/>`;
+  const stars=k==='moon'||k==='diya'?[[30,20],[120,14],[190,30],[260,18]].map(([sx,sy])=>`<circle cx="${sx}" cy="${sy}" r="1.4" fill="#fff" opacity=".7"/>`).join(''):'';
+  return `<svg viewBox="0 0 300 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="dg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="92" fill="url(#dg${i})"/>${stars}${orb}<path d="M0 80h300v12H0z" fill="#5c0f2d" opacity=".35"/><path d="M0 84q25-4 50 0t50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-opacity=".3" fill="none"/></svg>`};
+$('dayList').innerHTML=DAY.map((d,i)=>`<li class="rv"><div class="sky">${skyArt(d,i)}</div><div class="txt"><span class="when">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p></div></li>`).join('');
+
+/* Drawn map of the ghats: the west bank as one curve, ghats along it, landmarks inland. */
+{const P=t=>{const u=1-t;return[u*u*250+2*u*t*400+t*t*250,u*u*660+2*u*t*350+t*t*40]};
+ const ghats=[['Assi Ghat',.03,1],['Tulsi Ghat',.1],['Harishchandra Ghat',.3],['Kedar Ghat',.37],['Dashashwamedh Ghat',.52,1],['Manikarnika Ghat',.61],['Panchganga Ghat',.71],['Raj Ghat',.95]];
+ const bank=`M250 660 Q400 350 250 40`;
+ const steps=ghats.map(([n,t,big])=>{const[x,y]=P(t);return `<g><rect x="${x-3}" y="${y-7}" width="16" height="14" rx="2" fill="#e9a3b4"/><path d="M${x+1} ${y-3}h10M${x+1} ${y+1}h10M${x+1} ${y+5}h10" stroke="#a9506c" stroke-width="1.5"/><text class="gl" x="${x+22}" y="${y+6}" font-size="${big?19:16}" font-weight="${big?700:500}" fill="#fff">${n}</text></g>`}).join('');
+ const [ax,ay]=P(.03),[kx,ky]=P(.57);
+ const land=[[ax-46,ay-6,'Gulabi Mahal','#9b1f4c',1],[ax-150,ay-90,'Sankat Mochan Temple','#c97a5a'],[ax-140,ay+12,'Banaras Hindu University','#c97a5a'],[kx-110,ky+4,'Kashi Vishwanath','#c97a5a',0,1]];
+ const pins=land.map(([x,y,n,c,home,above])=>home?`<g><path d="M${x} ${y+16}c-12-14-16-20-16-28a16 16 0 0 1 32 0c0 8-4 14-16 28z" fill="${c}"/><circle cx="${x}" cy="${y-12}" r="6" fill="#ffd39a"/><text x="${x-24}" y="${y-2}" text-anchor="end" font-size="20" font-weight="700" fill="#5c0f2d" class="home">${n}</text></g>`:`<g><path d="M${x-9} ${y+8}V${y-2}q9-14 18 0V${y+8}z" fill="${c}"/><path d="M${x} ${y-12}v-6l5 2-5 2" fill="#f2a516"/><text x="${x}" y="${above?y-26:y+28}" text-anchor="middle" font-size="15" fill="#5c0f2d" class="mlab">${n}</text></g>`).join('');
+ $('ghatMap').innerHTML=`<svg viewBox="0 0 640 700" aria-hidden="true"><rect width="640" height="700" fill="#f7d6df"/>
+ <path d="${bank} L480 0 Q680 350 480 700Z" fill="#c2456e"/>
+ <path d="M480 700 Q680 350 480 0 H640 V700Z" fill="#f2d3a0"/>
+ <g stroke="#ffd39a" stroke-opacity=".5" stroke-width="2" fill="none"><path d="M470 610q20-4 40 0"/><path d="M500 400q20-4 40 0"/><path d="M490 230q20-4 40 0"/><path d="M450 90q20-4 40 0"/></g>
+ <g class="drift slow"><path d="M470 300h44q-4 8-12 9h-20q-8-1-12-9z" fill="#3a0a1d"/><rect x="482" y="290" width="18" height="10" fill="#f2a516"/></g>
+ <path d="${bank}" stroke="#a9506c" stroke-width="4" fill="none"/>${steps}${pins}
+ <text x="616" y="360" font-size="16" fill="#8a5a2b" text-anchor="middle" transform="rotate(90 616 360)">Sand bank</text>
+ <text x="470" y="540" font-size="22" font-style="italic" fill="#fde4ea" opacity=".85" transform="rotate(-72 470 540)">Ganga</text>
+ <g transform="translate(600 40)"><circle r="24" fill="#fff" opacity=".8"/><path d="M0 -16 L7 6 L0 2 L-7 6Z" fill="#5c0f2d"/><text y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#5c0f2d">N</text></g>
+ </svg>`}
+const GL=[['home','Assi Ghat','Our end of the river front, where the Assi stream meets the Ganga. The Subah-e-Banaras morning programme and an evening aarti are held here.'],
+ ['','Tulsi Ghat','Named after the poet Tulsidas, who lived and wrote here.'],
+ ['','Harishchandra Ghat','One of the two cremation ghats, named after the truthful king Harishchandra.'],
+ ['','Kedar Ghat','Known for its colourful steps and the Kedareshwar temple of Lord Shiva.'],
+ ['','Dashashwamedh Ghat','The busiest ghat and home of the grand evening Ganga aarti.'],
+ ['','Manikarnika Ghat','The great cremation ghat, where fires have burned for centuries. Visit with quiet respect.'],
+ ['','Panchganga Ghat','Where, by tradition, five rivers meet. Famous for its lamps at Dev Deepawali.'],
+ ['','Raj Ghat','Near the Malviya bridge, at the northern end of the ghats.']];
+$('ghatList').innerHTML=GL.map(([c,n,d])=>`<li class="${c}"><b>${n}</b><span>${d}</span></li>`).join('');
+
+/* Sections ease in as they scroll into view (only where motion is welcome). */
+if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  document.querySelectorAll('.room,.exps article,.ghatmap,.story .photo').forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(e=>io.observe(e))}
+else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 
 /* FAQ section and its search listing data, built from the same answers. */
 const faq=KB.filter(e=>e.faq).sort((x,y)=>x.faq-y.faq);
