@@ -463,9 +463,9 @@ $('quickForm').addEventListener('submit',e=>{e.preventDefault();
   document.getElementById('contact').scrollIntoView();$('fName').focus({preventScroll:true})});
 
 const nice=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-// Enquiries also go to the team's CRM Leads desk (GI EVENTS engine on api.gi24x7.com, POST /api/leads).
+// Enquiries also go to the team's CRM Leads desk (GI EVENTS engine on api.gi24x7.in, POST /api/leads).
 // Leave CRM_API empty to turn this off; WhatsApp and email always work without it.
-const CRM_API='https://api.gi24x7.com';
+const CRM_API='https://api.gi24x7.in';
 const toCrm=async s=>{if(!CRM_API)return false;
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
     const q=new URLSearchParams(location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(q.get(k))utm[k]=q.get(k)});
