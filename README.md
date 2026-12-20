@@ -10,7 +10,7 @@ A single static page for Gulabi Mahal Guest House, B1/184 Assi Ghat, Varanasi. N
 
 ## Enquiries
 
-The enquiry form posts to the CRM at `https://api.gi24x7.in/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
+The enquiry form posts to the CRM at `https://api.gi24x7.com/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
 
 ## Assistant
 
