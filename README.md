@@ -23,3 +23,10 @@ The enquiry form posts to the CRM at `https://api.gi24x7.in/api/leads` (the `CRM
 ## Hosting
 
 Static hosting of any kind. On Hostinger: Git deploy of this repository into `public_html` (or a subfolder for a demo).
+
+## Heritage concept artwork (December 2026)
+
+`images/concepts/` contains an AI-generated Ganga dusk hero and five room-themed illustrations, optimized as WebP. These are illustrative artwork, not verified property photographs. Each room card carries a visible label. Original owner photo paths remain untouched.
+
+The hero uses an SVG image with three CSS-animated flame/glow overlays. A pause button, reduced-motion preference, page visibility and intersection visibility control the animation. Mobile shows the scene above the text to keep both readable. No animation library or video download is needed.
+

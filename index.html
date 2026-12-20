@@ -6,6 +6,7 @@
 <title>Gulabi Mahal Varanasi</title>
 <meta name="claude:search" content="A hotel website for a heritage guest house near Assi Ghat in Varanasi, with rooms, the building's story, experiences on the Ganga, distances to landmarks, guest questions and answers, a chat assistant that answers questions and plans a stay, and an enquiry form that sends the request to the team and prepares a WhatsApp or email message. Rose pink and marigold colours with an animated pink Ganga aarti scene at dusk.">
 <meta name="description" content="Gulabi Mahal Guest House: a heritage stay near Assi Ghat, Varanasi. Lime-plaster arches, a central courtyard and rooms a short walk from the Ganga.">
+<link rel="preload" as="image" href="images/concepts/ganga-dusk.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gotu&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +237,25 @@ footer a{color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kashi summary{color:#f59ab6}}
 .kashi p{margin:.6em 0 0;font-size:15px}
 #ask .foot{font-size:12px;color:var(--soft);padding:0 16px 10px;margin:0;max-width:none}
+
+/* Generated heritage artwork, with gently flickering diya flames. */
+.hero svg.heritage-scene{height:clamp(580px,48vw,760px)}
+.hero .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,7,22,.7),rgba(27,7,22,.2) 53%,transparent 78%);pointer-events:none}
+.hero .copy{justify-content:center;padding-bottom:90px;pointer-events:none}
+.hero .copy a{pointer-events:auto}
+.hero .copy>div{max-width:580px}
+.hero h1{font-size:clamp(38px,4.3vw,60px);line-height:1.18}
+.hero p{max-width:49ch}
+.ambience-toggle{position:absolute;bottom:22px;left:max(5vw,16px);padding:9px 16px;min-height:44px;color:#fff5de;border:1px solid #ffffff66;border-radius:999px;background:#230c20b3;font:500 14px Mukta,sans-serif;cursor:pointer}
+.lamp-flame{transform-box:fill-box;transform-origin:50% 100%;animation:diyaFlame var(--duration,2.6s) ease-in-out var(--delay,0s) infinite}
+.lamp-glow{animation:diyaGlow 3.4s ease-in-out var(--delay,0s) infinite}
+@keyframes diyaFlame{0%,100%{transform:scale(.94,1) skewX(-2deg);opacity:.9}28%{transform:scale(1.06,.91) skewX(3deg);opacity:1}61%{transform:scale(.92,1.07) skewX(-3deg);opacity:.86}82%{transform:scale(1,.96);opacity:.98}}
+@keyframes diyaGlow{0%,100%{opacity:.65}43%{opacity:.95}72%{opacity:.72}}
+.hero.ambience-paused .lamp-flame,.hero.ambience-paused .lamp-glow{animation-play-state:paused}
+.room .pic .tag{z-index:1;background:#2a0f1be6;color:#fff7ec}
+@media(max-width:600px){.hero svg.heritage-scene{height:280px}.hero .hero-shade{height:280px;background:linear-gradient(0deg,#350c2355,transparent 65%)}.hero .copy{padding:32px 20px 34px}.hero h1{font-size:36px}.ambience-toggle{top:218px;bottom:auto;left:20px}.hero p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lamp-flame,.lamp-glow{animation:none!important}.ambience-toggle{display:none}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gulabi Mahal Guest House","url":"https://gulabimahal.com/","telephone":"+91-7525033563","email":"gulabimahalguesthouse@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B1/184, Assi Ghat","addressLocality":"Varanasi","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"numberOfRooms":5,"description":"A heritage guest house in the lanes behind Assi Ghat, Varanasi, with five rooms around a central courtyard."}
@@ -258,87 +278,12 @@ footer a{color:#fff}
 
 <main id="top">
 <section class="hero" aria-label="Welcome">
-  <svg class="scene" id="aartiScene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0a1f"/><stop offset=".38" stop-color="#7a1840"/><stop offset=".72" stop-color="#c2456e"/><stop offset="1" stop-color="#f29bb0"/></linearGradient>
-      <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b23a64"/><stop offset="1" stop-color="#2e0a1f"/></linearGradient>
-      <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0614" stop-opacity=".82"/><stop offset=".55" stop-color="#2a0614" stop-opacity=".45"/><stop offset="1" stop-color="#2a0614" stop-opacity="0"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ffd39a" stop-opacity=".9"/><stop offset=".45" stop-color="#ff9fb8" stop-opacity=".35"/><stop offset="1" stop-color="#ff9fb8" stop-opacity="0"/></radialGradient>
-      <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd39a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd39a" stop-opacity="0"/></linearGradient>
-      <g id="fl"><path d="M0 0c-4 0-5-4-3-8 1-3 3-5 3-9 0 4 2 6 3 9 2 4 1 8-3 8z" fill="#ffb347"/><path d="M0 0c-2 0-2-3-1-5l1-4 1 4c1 2 1 5-1 5z" fill="#fff3c4"/>
-        <animateTransform attributeName="transform" type="scale" values="1 1;.85 1.2;1.05 .9;1 1" dur=".7s" repeatCount="indefinite"/></g>
-      <g id="lamp">
-        <circle cy="-34" r="62" fill="url(#glow)"><animate attributeName="opacity" values=".75;1;.8;.75" dur="1.6s" repeatCount="indefinite"/></circle>
-        <rect x="-2.5" y="-12" width="5" height="22" fill="#d9a441"/><rect x="-6" y="8" width="12" height="5" rx="2" fill="#b8862e"/>
-        <path d="M-18 -12h36l-4 4h-28z" fill="#e8b84f"/><path d="M-13 -27h26l-3 4h-20z" fill="#e8b84f"/><path d="M-8 -42h16l-3 4h-10z" fill="#e8b84f"/>
-        <rect x="-1.5" y="-48" width="3" height="40" fill="#d9a441"/>
-        <use href="#fl" x="-15" y="-13"/><use href="#fl" x="-7.5" y="-13"/><use href="#fl" y="-13"/><use href="#fl" x="7.5" y="-13"/><use href="#fl" x="15" y="-13"/>
-        <use href="#fl" x="-10" y="-28"/><use href="#fl" x="-3.5" y="-28"/><use href="#fl" x="3.5" y="-28"/><use href="#fl" x="10" y="-28"/>
-        <use href="#fl" x="-5" y="-43"/><use href="#fl" y="-43"/><use href="#fl" x="5" y="-43"/><use href="#fl" y="-50"/>
-      </g>
-      <g id="priest">
-        <path d="M-70 -196q70-46 140 0z" fill="#f28aa8"/><path d="M-70 -196q70-46 140 0" fill="none" stroke="#ffd0dc" stroke-width="3"/>
-        <g fill="#f2a516"><circle cx="-60" cy="-188" r="4"/><circle cx="-40" cy="-186" r="4"/><circle cx="-20" cy="-185" r="4"/><circle cx="0" cy="-185" r="4"/><circle cx="20" cy="-185" r="4"/><circle cx="40" cy="-186" r="4"/><circle cx="60" cy="-188" r="4"/></g>
-        <rect x="-2" y="-196" width="4" height="196" fill="#5c0f2d"/>
-        <rect x="-48" y="0" width="96" height="24" fill="#4a0d26"/><rect x="-48" y="0" width="96" height="5" fill="#f2a516"/>
-        <path d="M-14 0l3-50h22l3 50z" fill="#fde4ea"/><path d="M-14 -48q14-8 28 0l-3-40h-22z" fill="#e8577f"/>
-        <circle cy="-100" r="11" fill="#2e0a1f"/>
-        <path d="M-9 -84l-20 18" stroke="#2e0a1f" stroke-width="6" stroke-linecap="round"/><path d="M-33 -68l8 0-2 10h-4z" fill="#e8b84f"/>
-        <path d="M9 -84l18-30" stroke="#2e0a1f" stroke-width="6" stroke-linecap="round"/>
-        <g transform="translate(27 -116)"><g><use href="#lamp"/><animateTransform attributeName="transform" type="rotate" values="-26;26;-26" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/></g></g>
-        <path d="M-6 -130q-8-20 4-36q10-16 0-34" fill="none" stroke="#fde4ea" stroke-width="4" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.5;0" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 10;0 -30" dur="5s" repeatCount="indefinite"/></path>
-      </g>
-      <g id="diya"><circle cy="-6" r="16" fill="url(#glow)"/><path d="M-9 0h18l-3 5h-12z" fill="#c4572d"/><path d="M-10 -1h20q-2 4-10 4t-10-4z" fill="#e07a3a"/><use href="#fl" y="-1"/></g>
-      <g id="head"><circle r="9"/><path d="M-13 22q0-16 13-16t13 16z"/></g>
-    </defs>
-    <rect width="1440" height="620" fill="url(#sky)"/>
-    <g fill="#fff">
-      <circle cx="120" cy="40" r="1.6"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></circle>
-      <circle cx="380" cy="90" r="1.3"><animate attributeName="opacity" values="1;.2;1" dur="4s" repeatCount="indefinite"/></circle>
-      <circle cx="640" cy="30" r="1.8"><animate attributeName="opacity" values=".3;1;.3" dur="2.6s" repeatCount="indefinite"/></circle>
-      <circle cx="900" cy="70" r="1.4"><animate attributeName="opacity" values="1;.3;1" dur="3.6s" repeatCount="indefinite"/></circle>
-      <circle cx="1180" cy="36" r="1.6"><animate attributeName="opacity" values=".2;1;.2" dur="4.4s" repeatCount="indefinite"/></circle>
-      <circle cx="1360" cy="110" r="1.3"><animate attributeName="opacity" values="1;.2;1" dur="3.2s" repeatCount="indefinite"/></circle>
-    </g>
-    <!-- city on the far bank behind the ghat -->
-    <path d="M0 330h60v-30l30-34 30 34v20h70v-46l20-40 20 40v52h90v-28h60v40h80v-60l24-50 24 50v54h70v-30h90v-24l40-36 40 36v40h80v-44l30-58 30 58v50h90v-30h70v-40l26-30 26 30v46h90v-24h60v-50l40-44 40 44v62h90v220H0z" fill="#8f2a52"/>
-    <g fill="#ffc86b"><rect x="214" y="300" width="8" height="12" rx="4"><animate attributeName="opacity" values="1;.4;1" dur="5s" repeatCount="indefinite"/></rect><rect x="500" y="320" width="8" height="12" rx="4"/><rect x="850" y="306" width="8" height="12" rx="4"><animate attributeName="opacity" values=".5;1;.5" dur="6s" repeatCount="indefinite"/></rect><rect x="1200" y="300" width="8" height="12" rx="4"/><rect x="1392" y="320" width="8" height="12" rx="4"><animate attributeName="opacity" values="1;.5;1" dur="4s" repeatCount="indefinite"/></rect></g>
-    <!-- string of lights over the ghat -->
-    <path d="M560 236q140 50 280 0t280 0 280 0" fill="none" stroke="#5c0f2d" stroke-width="2"/>
-    <g fill="#ffd39a">
-      <circle cx="600" cy="247" r="3.5"><animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="660" cy="257" r="3.5"/><circle cx="720" cy="259" r="3.5"><animate attributeName="opacity" values=".4;1;.4" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="780" cy="253" r="3.5"/>
-      <circle cx="880" cy="247" r="3.5"><animate attributeName="opacity" values="1;.4;1" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="940" cy="257" r="3.5"/><circle cx="1000" cy="259" r="3.5"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="1060" cy="253" r="3.5"/>
-      <circle cx="1160" cy="247" r="3.5"><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="1220" cy="257" r="3.5"/><circle cx="1280" cy="259" r="3.5"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle><circle cx="1340" cy="253" r="3.5"/>
-    </g>
-    <!-- ghat steps -->
-    <rect y="430" width="1440" height="26" fill="#d9849a"/><rect y="456" width="1440" height="22" fill="#b65f7c"/><rect y="478" width="1440" height="22" fill="#94405f"/>
-    <ellipse cx="980" cy="330" rx="470" ry="190" fill="url(#glow)" opacity=".35"><animate attributeName="opacity" values=".28;.45;.3;.28" dur="3.4s" repeatCount="indefinite"/></ellipse>
-    <!-- priests performing the aarti -->
-    <use href="#priest" x="700" y="430"/><use href="#priest" x="840" y="430"/><use href="#priest" x="980" y="430"/><use href="#priest" x="1120" y="430"/><use href="#priest" x="1260" y="430"/>
-    <!-- people watching from the steps -->
-    <g fill="#3a0a1d"><use href="#head" x="580" y="470"/><use href="#head" x="610" y="474"/><use href="#head" x="780" y="478"/><use href="#head" x="805" y="474"/><use href="#head" x="910" y="478"/><use href="#head" x="1050" y="476"/><use href="#head" x="1075" y="480"/><use href="#head" x="1190" y="478"/><use href="#head" x="1330" y="474"/><use href="#head" x="1360" y="480"/><use href="#head" x="1410" y="476"/></g>
-    <!-- the river, with the lamps' reflections and floating diyas -->
-    <rect y="500" width="1440" height="120" fill="url(#river)"/>
-    <g fill="url(#streak)">
-      <rect x="715" y="504" width="22" height="90"><animate attributeName="opacity" values=".5;.95;.6;.5" dur="2.2s" repeatCount="indefinite"/></rect>
-      <rect x="855" y="504" width="22" height="90"><animate attributeName="opacity" values=".9;.5;.8;.9" dur="2.6s" repeatCount="indefinite"/></rect>
-      <rect x="995" y="504" width="22" height="90"><animate attributeName="opacity" values=".6;1;.5;.6" dur="2s" repeatCount="indefinite"/></rect>
-      <rect x="1135" y="504" width="22" height="90"><animate attributeName="opacity" values="1;.55;.85;1" dur="2.4s" repeatCount="indefinite"/></rect>
-      <rect x="1275" y="504" width="22" height="90"><animate attributeName="opacity" values=".55;.9;.6;.55" dur="2.8s" repeatCount="indefinite"/></rect>
-    </g>
-    <g stroke="#ffd0dc" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M80 540q30-5 60 0"><animateTransform attributeName="transform" type="translate" values="0 0;30 0;0 0" dur="7s" repeatCount="indefinite"/></path><path d="M420 570q30-5 60 0"><animateTransform attributeName="transform" type="translate" values="0 0;-30 0;0 0" dur="9s" repeatCount="indefinite"/></path><path d="M1100 590q30-5 60 0"><animateTransform attributeName="transform" type="translate" values="0 0;25 0;0 0" dur="8s" repeatCount="indefinite"/></path></g>
-    <g transform="translate(260 560)"><g><path d="M0 0h170q-12 24-44 28h-82q-34-4-44-28z" fill="#2e0a1f"/><use href="#head" x="50" y="-22" fill="#2e0a1f"/><use href="#head" x="80" y="-24" fill="#2e0a1f"/><use href="#head" x="110" y="-22" fill="#2e0a1f"/><path d="M150 -2v-40" stroke="#2e0a1f" stroke-width="3"/><animateTransform attributeName="transform" type="translate" values="0 0;24 3;0 0" dur="12s" repeatCount="indefinite"/></g></g>
-    <g>
-      <use href="#diya" y="530"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 8" dur="70s" begin="-10s" repeatCount="indefinite"/></use>
-      <use href="#diya" y="560"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 -6" dur="90s" begin="-50s" repeatCount="indefinite"/></use>
-      <use href="#diya" y="590"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 5" dur="80s" begin="-30s" repeatCount="indefinite"/></use>
-      <use href="#diya" y="545"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 -4" dur="100s" begin="-75s" repeatCount="indefinite"/></use>
-      <use href="#diya" y="605"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 3" dur="75s" begin="-62s" repeatCount="indefinite"/></use>
-      <use href="#diya" y="575"><animateTransform attributeName="transform" type="translate" values="-60 0;1500 6" dur="85s" begin="-5s" repeatCount="indefinite"/></use>
-    </g>
-    <!-- keeps the headline readable -->
-    <rect width="900" height="620" fill="url(#shade)"/>
+  <svg class="scene heritage-scene" id="heritageScene" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><radialGradient id="lampHalo"><stop stop-color="#ffb649" stop-opacity=".55"/><stop offset="1" stop-color="#ffb649" stop-opacity="0"/></radialGradient><linearGradient id="liveFlame" x2="0" y2="1"><stop stop-color="#fff7d1"/><stop offset=".55" stop-color="#ffe09a"/><stop offset="1" stop-color="#f29425"/></linearGradient></defs>
+    <image href="images/concepts/ganga-dusk.webp" width="1672" height="941"/>
+    <g transform="translate(1348 746)"><ellipse class="lamp-glow" style="--delay:-0.0s" cy="-16" rx="36" ry="45" fill="url(#lampHalo)"/><g class="lamp-flame" style="--delay:-0.0s;--duration:2.3s"><path d="M0 1C-11-9-7-24 0-39C2-24 11-12 0 1Z" fill="url(#liveFlame)"/><path d="M0 0C-4-8-3-16 0-22C4-12 4-5 0 0Z" fill="#fffbe3"/></g></g><g transform="translate(1465 708)"><ellipse class="lamp-glow" style="--delay:-0.7s" cy="-16" rx="36" ry="45" fill="url(#lampHalo)"/><g class="lamp-flame" style="--delay:-0.7s;--duration:2.6999999999999997s"><path d="M0 1C-11-9-7-24 0-39C2-24 11-12 0 1Z" fill="url(#liveFlame)"/><path d="M0 0C-4-8-3-16 0-22C4-12 4-5 0 0Z" fill="#fffbe3"/></g></g><g transform="translate(1481 784)"><ellipse class="lamp-glow" style="--delay:-1.4s" cy="-16" rx="36" ry="45" fill="url(#lampHalo)"/><g class="lamp-flame" style="--delay:-1.4s;--duration:3.0999999999999996s"><path d="M0 1C-11-9-7-24 0-39C2-24 11-12 0 1Z" fill="url(#liveFlame)"/><path d="M0 0C-4-8-3-16 0-22C4-12 4-5 0 0Z" fill="#fffbe3"/></g></g>
   </svg>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="copy">
     <div>
       <h1>A heritage stay a short walk from Assi Ghat</h1>
@@ -346,6 +291,7 @@ footer a{color:#fff}
       <div class="acts"><a class="btn" href="#rooms">See the rooms</a><a class="btn ghost" href="#contact">Plan your stay</a></div>
     </div>
   </div>
+  <button class="ambience-toggle" id="ambienceToggle" type="button" aria-pressed="false" aria-label="Pause diya animation">Pause ambience</button>
 </section>
 
 <div class="quick">
@@ -382,7 +328,7 @@ footer a{color:#fff}
     <h2>Rooms</h2>
     <p class="lede">Five rooms, each with its own character. Tell us your dates and we will reply with the rate for your stay.</p>
     <div class="grid" id="roomGrid"></div>
-    <p class="note">All rooms have an ensuite bath. Rates change with the season and festivals, so we quote them for your dates.</p>
+    <p class="note">Room images are AI-generated concept illustrations, not photographs of the property. All rooms have an ensuite bath. Rates change with the season and festivals, so we quote them for your dates.</p>
   </div>
 </section>
 
@@ -507,11 +453,11 @@ footer a{color:#fff}
 <script>
 {
 const rooms=[
- {id:"ganga",name:"Ganga Heritage Chamber",guests:"2 guests",bed:"1 king bed",img:"rooms/ganga.jpg",hue:"#c95479",items:["Balcony with a breeze off the river","Ensuite bathroom","Air conditioning"]},
- {id:"court",name:"Royal Courtyard Suite",guests:"2 to 3 guests",bed:"1 king bed and a daybed",img:"rooms/court.jpg",hue:"#a8365c",items:["Looks onto the courtyard garden","Lime-plaster arches","High-speed Wi-Fi"]},
- {id:"banaras",name:"Banaras Heritage Chamber",guests:"2 guests",bed:"1 queen bed",img:"rooms/banaras.jpg",hue:"#b8613f",items:["Carved teakwood decor","Quiet inner wing","Organic bath toiletries"]},
- {id:"deluxe",name:"Deluxe Heritage Suite",guests:"2 guests",bed:"1 four-poster king bed",img:"rooms/deluxe.jpg",hue:"#7a1840",items:["Separate seating area","Antique chandelier","Kettle for tea and coffee"]},
- {id:"family",name:"Traditional Family Chamber",guests:"Up to 4 guests",bed:"2 queen beds",img:"rooms/family.jpg",hue:"#9b1f4c",items:["Private terrace access","Two ensuite bathrooms","Suits families and pilgrim groups"]}
+ {id:"ganga",name:"Ganga Heritage Chamber",guests:"2 guests",bed:"1 king bed",img:"concepts/ganga.webp",hue:"#c95479",items:["Balcony with a breeze off the river","Ensuite bathroom","Air conditioning"]},
+ {id:"court",name:"Royal Courtyard Suite",guests:"2 to 3 guests",bed:"1 king bed and a daybed",img:"concepts/court.webp",hue:"#a8365c",items:["Looks onto the courtyard garden","Lime-plaster arches","High-speed Wi-Fi"]},
+ {id:"banaras",name:"Banaras Heritage Chamber",guests:"2 guests",bed:"1 queen bed",img:"concepts/banaras.webp",hue:"#b8613f",items:["Carved teakwood decor","Quiet inner wing","Organic bath toiletries"]},
+ {id:"deluxe",name:"Deluxe Heritage Suite",guests:"2 guests",bed:"1 four-poster king bed",img:"concepts/deluxe.webp",hue:"#7a1840",items:["Separate seating area","Antique chandelier","Kettle for tea and coffee"]},
+ {id:"family",name:"Traditional Family Chamber",guests:"Up to 4 guests",bed:"2 queen beds",img:"concepts/family.webp",hue:"#9b1f4c",items:["Private terrace access","Two ensuite bathrooms","Suits families and pilgrim groups"]}
 ];
 const exps=[
  {t:"Boat ride on the Ganga",d:"Sunrise or sunset rides with authorised boatmen, booked for you at a fair rate.",i:'<path d="M6 34h44q-4 10-14 10H20Q10 44 6 34z" fill="#f2a516"/><path d="M28 34V12l12 16H28" fill="#f7d6df"/><path d="M4 50q6-4 12 0t12 0 12 0 12 0" stroke="#f7d6df" stroke-width="2" fill="none"/>'},
@@ -556,11 +502,11 @@ ${bed(30,120,{post:1,head:'#5c0f2d',throw:'#f2a516'})}
 };
 const roomPic=r=>(ROOM_ART[r.id]||(()=>art(r.hue)))()+`<span class="tag">Illustration</span>`;
 
-const fallback=el=>{el.classList.add('noimg');if(!el.querySelector('svg')){const r=rooms.find(x=>x.id===el.dataset.room);el.insertAdjacentHTML('beforeend',r?roomPic(r):art(el.dataset.c||'#c95479'))}};
+const fallback=el=>{el.classList.add('noimg');if(!el.querySelector('svg')){el.querySelector('.tag')?.remove();const r=rooms.find(x=>x.id===el.dataset.room);el.insertAdjacentHTML('beforeend',r?roomPic(r):art(el.dataset.c||'#c95479'))}};
 const watchImgs=root=>root.querySelectorAll('img').forEach(im=>{const p=im.parentElement;const f=()=>fallback(p);if(im.complete&&im.naturalWidth===0)f();else im.addEventListener('error',f)});
 
 document.getElementById('roomGrid').innerHTML=rooms.map(r=>`<article class="room" id="room-${r.id}">
-<div class="pic" data-c="${r.hue}" data-room="${r.id}"><img src="images/${r.img}" alt="${r.name}" loading="lazy"></div>
+<div class="pic" data-c="${r.hue}" data-room="${r.id}"><img src="images/${r.img}" alt="Concept illustration of ${r.name}" width="960" height="640" loading="lazy" decoding="async"><span class="tag">AI concept illustration</span></div>
 <div class="body"><h3>${r.name}</h3><div class="meta"><span>${r.guests}</span><span>${r.bed}</span></div>
 <ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>
 <a class="btn" href="#contact" data-room="${r.id}">Ask about dates</a></div></article>`).join('');
@@ -852,9 +798,16 @@ const GL=[['home','Assi Ghat','Our end of the river front, where the Assi stream
  ['','Raj Ghat','Near the Malviya bridge, at the northern end of the ghats.']];
 $('ghatList').innerHTML=GL.map(([c,n,d])=>`<li class="${c}"><b>${n}</b><span>${d}</span></li>`).join('');
 
-/* The aarti scene moves only for visitors who welcome motion, and rests when scrolled away. */
-{const sc=$('aartiScene');if(sc&&sc.pauseAnimations){if(!matchMedia('(prefers-reduced-motion:no-preference)').matches)sc.pauseAnimations();
-  else if('IntersectionObserver' in window)new IntersectionObserver(([e])=>e.isIntersecting?sc.unpauseAnimations():sc.pauseAnimations()).observe(sc)}}
+/* Stop decorative motion when offscreen, hidden, paused, or reduced motion is requested. */
+{
+ const hero=document.querySelector('.hero'),toggle=document.getElementById('ambienceToggle');
+ const motion=matchMedia('(prefers-reduced-motion:reduce)');let paused=false,visible=true;
+ const sync=()=>{hero.classList.toggle('ambience-paused',paused||!visible||document.hidden||motion.matches);toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Play ambience':'Pause ambience';toggle.setAttribute('aria-label',paused?'Play diya animation':'Pause diya animation')};
+ toggle.addEventListener('click',()=>{paused=!paused;sync()});
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero);
+ sync();
+}
 /* Sections ease in as they scroll into view (only where motion is welcome). */
 if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
   document.querySelectorAll('.room,.exps article,.ghatmap,.story .photo').forEach(e=>e.classList.add('rv'));
@@ -873,3 +826,4 @@ document.head.append(ld);
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
+
