@@ -99,7 +99,7 @@ input,select,textarea{font:16px Mukta,sans-serif;min-height:46px;padding:8px 12p
 .exp{background:var(--rosedeep);color:#fff}
 .exp .lede{color:#f7d6df}
 .exps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:32px}
-.exps article{border-radius:16px;background:#ffffff12;padding:22px}
+.exps article{border-radius:16px;background:#ffffff12;padding:22px}.exps .feature{grid-column:span 2;border-color:#f6c35a80!important}.exps .feature .experience-photo{position:relative}.exp-tag{position:absolute;z-index:1;left:12px;top:12px;background:#f2a516;color:#2a0f1b;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}@media (max-width:620px){.exps .feature{grid-column:auto}}
 .exps svg{width:56px;height:56px;margin-bottom:12px}
 .exps p{color:#f7d6df;margin:0}
 
@@ -512,6 +512,7 @@ const rooms=[
  {id:"family",name:"Traditional Family Chamber",d:"Two beds, two baths and a private terrace, for families and pilgrims travelling together.",guests:"Up to 4 guests",bed:"2 queen beds",img:"concepts/family.webp",hue:"#9b1f4c",items:["Private terrace access","Two ensuite bathrooms","Suits families and pilgrim groups"]}
 ];
 const exps=[
+ {t:"A private puja at Assi Ghat",tag:"Only for our guests",d:"Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the temple on Assi Ghat. Sit before the shrine as the mantras rise, the bells ring and the diyas are lit, and carry the blessing of Kashi home with you.",i:'<path d="M14 46h28l-3 5H17z" fill="#f2a516"/><path d="M28 12q9 11 0 24-9-13 0-24z" fill="#ffc86b"/><path d="M10 40h36" stroke="#f7d6df" stroke-width="3"/><circle cx="16" cy="30" r="3" fill="#f7d6df"/><circle cx="40" cy="30" r="3" fill="#f7d6df"/><path d="M22 6l6-4 6 4" stroke="#f2a516" stroke-width="2" fill="none"/>'},
  {t:"Boat ride on the Ganga",d:"Meet the Ganga at sunrise or sunset with an authorised boatman, booked for you at a fair rate.",i:'<path d="M6 34h44q-4 10-14 10H20Q10 44 6 34z" fill="#f2a516"/><path d="M28 34V12l12 16H28" fill="#f7d6df"/><path d="M4 50q6-4 12 0t12 0 12 0 12 0" stroke="#f7d6df" stroke-width="2" fill="none"/>'},
  {t:"Evening Ganga aarti",d:"Join the lamps, bells and chants of the aarti at Assi Ghat a few minutes away, or watch from a boat at Dashashwamedh Ghat.",i:'<path d="M18 44h20l-4 6H22z" fill="#f2a516"/><path d="M28 14q8 10 0 22-8-12 0-22z" fill="#ffc86b"/><circle cx="14" cy="30" r="3" fill="#ffc86b"/><circle cx="42" cy="30" r="3" fill="#ffc86b"/>'},
  {t:"Old city and temple walks",d:"Wander the old lanes with a guide to Sankat Mochan and Kashi Vishwanath, as pilgrims have for centuries.",i:'<path d="M18 48V26q0-10 10-18 10 8 10 18v22z" fill="#f7d6df"/><path d="M28 8V2l6 2-6 2" fill="#f2a516"/><rect x="24" y="36" width="8" height="12" rx="4" fill="#5c0f2d"/>'},
@@ -563,8 +564,8 @@ document.getElementById('roomGrid').innerHTML=rooms.map(r=>`<article class="room
 <ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>
 <a class="btn" href="#contact" data-room="${r.id}">Ask about dates</a></div></article>`).join('');
 
-const experienceImages=['sunrise','evening','morning','afternoon','arrival'];
-document.getElementById('expGrid').innerHTML=exps.map((e,i)=>`<article><div class="experience-photo"><img src="images/journey/${experienceImages[i]}.webp" alt="Illustration: ${e.t}" width="900" height="600" loading="lazy" decoding="async"></div><div class="experience-body"><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p></div></article>`).join('');
+const experienceImages=['dawn','sunrise','evening','morning','afternoon','arrival'];
+document.getElementById('expGrid').innerHTML=exps.map((e,i)=>`<article${e.tag?' class="feature"':''}><div class="experience-photo">${e.tag?`<span class="exp-tag">${e.tag}</span>`:''}<img src="images/journey/${experienceImages[i]}.webp" alt="Illustration: ${e.t}" width="900" height="600" loading="lazy" decoding="async"></div><div class="experience-body"><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p></div></article>`).join('');
 
 const max=Math.max(...dist.map(d=>d[1]));
 document.getElementById('dist').innerHTML=dist.map(([n,k])=>`<div class="row${k<1?' near':''}"><span>${n}</span><div class="bar"><i style="width:${Math.max(3,k/max*100)}%"></i></div><b>${k<1?k*1000+' m':k+' km'}</b></div>`).join('');
@@ -661,7 +662,9 @@ const KB=[
   a:()=>`Varanasi airport (VNS) is about ${km('Varanasi airport (VNS)')} away and Varanasi Junction station about ${km('Varanasi Junction station')}. Tell us your train or flight and we will send directions or arrange a taxi or rickshaw, day or night. Taxis and autos can drop you close to the lane, and we guide you the last few metres.`,
   acts:[['Send my arrival details','@wa:Namaste, I am arriving in Varanasi on (date) by (train / flight number). Please help with directions or a taxi.']]},
  {k:['boat','boats','boatman','boatmen','boating','sunrise','sunset','river ride','subah'],w:2,faq:6,q:'Can you arrange a boat ride?',a:()=>`Yes. ${exp('Boat ride')} You can add it to your enquiry or ask at the desk.`,acts:[['Plan my stay','@plan']]},
- {k:['aarti','arti','evening prayer','dashashwamedh','ceremony'],w:2,a:()=>exp('Evening Ganga aarti')+` Assi Ghat is about ${km('Assi Ghat')} from the house.`},
+ {k:['puja','pooja','private puja','ceremonial puja','ritual','rituals','ceremony','blessing','blessings','pandit','priest','sankalp','prayer at the ghat','temple at assi'],w:2,faq:7,q:'Can you arrange a puja at Assi Ghat?',
+  a:()=>`Yes. ${exp('A private puja')} The temple is on Assi Ghat, about ${km('Assi Ghat')} from the house. Tell us your dates and our team will plan the puja with you.`,acts:[['Plan my stay','@plan'],['Ask on WhatsApp','@wa:Namaste, I would like to arrange a private puja at Assi Ghat during my stay.']]},
+ {k:['aarti','arti','evening prayer','dashashwamedh'],w:2,a:()=>exp('Evening Ganga aarti')+` Assi Ghat is about ${km('Assi Ghat')} from the house.`},
  {k:['temple','temples','kashi vishwanath','vishwanath','sankat mochan','sankatmochan','mandir','darshan','walk','walks','old city','lanes','tour','guide','sightseeing','things to do','what to do'],
   a:()=>`${exp('Old city and temple walks')} Sankat Mochan Temple is about ${km('Sankat Mochan Temple')} away and Kashi Vishwanath Temple about ${km('Kashi Vishwanath Temple')}.`,acts:[['See experiences','#experiences']]},
  {k:['sarnath','buddha','buddhist','day trip','excursion'],a:()=>exp('Day trip to Sarnath')},
@@ -687,7 +690,7 @@ const findAnswer=q=>{const t=norm(q);let best=null,top=0;
   KB.forEach(e=>{let s=0;e.k.forEach(w=>{if(t.includes(' '+w+' '))s+=w.length});s*=(e.w||1);if(s>top){top=s;best=e}});return best};
 const text=e=>typeof e.a==='function'?e.a():e.a;
 const FALLBACK={a:'I can only answer from what is on this website, and I do not have that one. Our team can help on WhatsApp, and I will fill in your question for you.',acts:[['Ask on WhatsApp','@waq'],['Talk to the team','@team'],['Plan my stay','@plan']]};
-const CHIPS=[['Plan my stay','@plan'],['Rooms','What rooms do you have?'],['Rates','How much does a room cost?'],['From the airport','How do I get there from the airport?'],['Boat ride','Can you arrange a boat ride?'],['Talk to the team','@team']];
+const CHIPS=[['Plan my stay','@plan'],['Rooms','What rooms do you have?'],['Private puja','Can you arrange a puja at Assi Ghat?'],['Rates','How much does a room cost?'],['From the airport','How do I get there from the airport?'],['Boat ride','Can you arrange a boat ride?'],['Talk to the team','@team']];
 
 const log=$('askLog'),panel=$('ask'),openBtn=$('askBtn');let lastQ='';
 const say=(who,msg,acts,extra)=>{const m=document.createElement('div');m.className='m '+who;m.textContent=msg;
@@ -809,7 +812,7 @@ $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('askIn')
 
 /* A day at Gulabi Mahal: eight illustrated moments, from dawn to night. */
 const DAY=[
- ['Dawn','Subah-e-Banaras','Walk a few minutes to Assi Ghat for the morning programme of chants, music and the first aarti of the day.',['#3b1e4f','#f6a46a'],.82,'sun'],
+ ['Dawn','Subah-e-Banaras','Walk a few minutes to Assi Ghat for the morning chants and the first aarti of the day, or begin with a private puja at the ghat temple, arranged only for our guests.',['#3b1e4f','#f6a46a'],.82,'sun'],
  ['Sunrise','A boat on the Ganga','Drift north past the ghats as the light comes up, with an authorised boatman we book for you.',['#f6a46a','#ffd39a'],.55,'sun'],
  ['Morning','Lanes and temples','Walk through the old lanes to Sankat Mochan, or further to Kashi Vishwanath with a guide.',['#ffd39a','#fde4ea'],.3,'sun'],
  ['Midday','Cool rooms, quiet courtyard','Retreat behind walls of surkhi and lime plaster, built to keep rooms cool while the city is at its hottest.',['#fde4ea','#f7d6df'],.12,'sun'],
