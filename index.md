@@ -26,6 +26,7 @@ Every room has an ensuite bath. Rates below are starting rates per room per nigh
 
 - **A private puja at Assi Ghat**: Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the temple on Assi Ghat. Sit before the shrine as the mantras rise, the bells ring and the diyas are lit, and carry the blessing of Kashi home with you.
 - **An exclusive visit to Ramnagar Fort**: Cross the Ganga to Ramnagar Fort, the 18th-century sandstone seat of the Maharajas of Banaras, on a visit arranged only for Gulabi Mahal guests. Walk its riverside courtyards and the royal museum of vintage cars, palanquins and old arms, and see Kashi from the far bank.
+- **Privilege discounts across Varanasi**: Shop the crafts of Banaras with privilege discounts at select stores across Varanasi, offered only to Gulabi Mahal guests. Ask our team which stores take part during your stay.
 - **Boat ride on the Ganga**: Meet the Ganga at sunrise or sunset with an authorised boatman, booked for you at a fair rate.
 - **Evening Ganga aarti**: Join the lamps, bells and chants of the aarti at Assi Ghat a few minutes away, or watch from a boat at Dashashwamedh Ghat.
 - **Old city and temple walks**: Wander the old lanes with a guide to Sankat Mochan and Kashi Vishwanath, as pilgrims have for centuries.
@@ -102,6 +103,10 @@ Yes. Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the te
 ### Can you arrange a visit to Ramnagar Fort?
 
 Yes. Cross the Ganga to Ramnagar Fort, the 18th-century sandstone seat of the Maharajas of Banaras, on a visit arranged only for Gulabi Mahal guests. Walk its riverside courtyards and the royal museum of vintage cars, palanquins and old arms, and see Kashi from the far bank. Tell us your dates and our team will plan the visit with you.
+
+### Do guests get discounts at stores in Varanasi?
+
+Yes. Shop the crafts of Banaras with privilege discounts at select stores across Varanasi, offered only to Gulabi Mahal guests. Ask our team which stores take part during your stay.
 
 ## Plan your stay
 
