@@ -403,6 +403,7 @@ footer a{color:#fff}.flinks{display:flex;gap:18px;flex-wrap:wrap}
     <h2>Exclusively for our esteemed guests</h2>
     <p class="lede">Privileges of Kashi that we arrange only for those who stay with us. Add them to your booking request and our team will plan them with you.</p>
     <div class="xgrid" id="exclGrid"></div>
+    <p class="art-note">AI-created illustrations of the guest experiences.</p>
   </div>
 </section>
 
@@ -658,7 +659,7 @@ document.getElementById('roomGrid').innerHTML=rooms.map(r=>`<article class="room
 <ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>
 <a class="btn" href="#contact" data-room="${r.id}" data-book="${r.id}">Book this room</a></div></article>`).join('');
 
-const experienceImages=['dawn','sunrise','sunset','morning','evening','morning','afternoon','arrival'];exps.forEach((e,i)=>e.img=experienceImages[i]);
+const experienceImages=['exclusive-puja','sunrise','exclusive-ramnagar','exclusive-crafts','evening','morning','afternoon','arrival'];exps.forEach((e,i)=>e.img=experienceImages[i]);
 document.getElementById('exclGrid').innerHTML=exps.filter(e=>e.tag).map(e=>`<article class="xcard"><div class="xphoto"><img src="images/journey/${e.img}.webp" alt="Illustration: ${e.t}" width="900" height="600" loading="lazy" decoding="async"><span class="exp-tag">${e.tag}</span></div><div class="xbody"><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p><a class="btn" href="#contact" data-book=""${e.cta?'':` data-note="${e.t}"`}>${e.cta||'Add to my stay'}</a></div></article>`).join('');
 document.getElementById('expGrid').innerHTML=exps.filter(e=>!e.tag).map(e=>`<article><div class="experience-photo"><img src="images/journey/${e.img}.webp" alt="Illustration: ${e.t}" width="900" height="600" loading="lazy" decoding="async"></div><div class="experience-body"><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p></div></article>`).join('');
 
