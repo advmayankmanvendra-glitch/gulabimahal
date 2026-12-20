@@ -52,7 +52,7 @@ Validation: JavaScript/JSON syntax, executed generation of all eight day and fiv
 
 ## Rates and direct booking (added 21 Dec 2026)
 
-Starting rates per room per night (owner approved): Banaras Heritage Chamber ₹7,500, Traditional Family Chamber ₹8,750, Ganga Heritage Chamber ₹10,000, Royal Courtyard Suite ₹13,750, Deluxe Heritage Suite ₹16,250. They live in the `rooms` array (`from`) and in the static JSON-LD, `llms.txt`, `index.md` and `about.html`.
+Starting rates per room per night (owner approved): Banaras Heritage Chamber ₹7,500, Traditional Family Chamber ₹20,000, Ganga Heritage Chamber ₹10,000, Royal Courtyard Suite ₹13,750, Deluxe Heritage Suite ₹16,250. They live in the `rooms` array (`from`) and in the static JSON-LD, `llms.txt`, `index.md` and `about.html`.
 
 "Book now" and "Book this room" open a three-step booking dialog (dates, room, details). The request goes to the CRM as a lead (`event_type: "Hotel booking request"`, `metadata.intent: "booking_request"`, plus nights, arrival time and the rate shown). If the CRM cannot be reached, the guest gets the same request ready for WhatsApp or email. A stay is booked only once the team confirms it.
 

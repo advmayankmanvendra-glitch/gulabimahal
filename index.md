@@ -20,7 +20,7 @@ Every room has an ensuite bath. Rates below are starting rates per room per nigh
 - **Royal Courtyard Suite**: from ₹13,750 per night. 2 to 3 guests, 1 king bed and a daybed. Lime-plaster arches look onto the courtyard garden, the heart of the house. Features: Looks onto the courtyard garden, Lime-plaster arches, High-speed Wi-Fi.
 - **Banaras Heritage Chamber**: from ₹7,500 per night. 2 guests, 1 queen bed. Carved teakwood in a quiet inner wing, in the spirit of old Banaras. Features: Carved teakwood decor, Quiet inner wing, Organic bath toiletries.
 - **Deluxe Heritage Suite**: from ₹16,250 per night. 2 guests, 1 four-poster king bed. A four-poster bed beneath an antique chandelier, with room to sit and linger. Features: Separate seating area, Antique chandelier, Kettle for tea and coffee.
-- **Traditional Family Chamber**: from ₹8,750 per night. Up to 4 guests, 2 queen beds. Two beds, two baths and a private terrace, for families and pilgrims travelling together. Features: Private terrace access, Two ensuite bathrooms, Suits families and pilgrim groups.
+- **Traditional Family Chamber**: from ₹20,000 per night. Up to 4 guests, 2 queen beds. Two beds, two baths and a private terrace, for families and pilgrims travelling together. Features: Private terrace access, Two ensuite bathrooms, Suits families and pilgrim groups.
 
 ## Experiences
 
@@ -65,16 +65,16 @@ We have five rooms, each with an ensuite bath:
 • Royal Courtyard Suite: 2 to 3 guests, 1 king bed and a daybed, from ₹13,750 a night
 • Banaras Heritage Chamber: 2 guests, 1 queen bed, from ₹7,500 a night
 • Deluxe Heritage Suite: 2 guests, 1 four-poster king bed, from ₹16,250 a night
-• Traditional Family Chamber: Up to 4 guests, 2 queen beds, from ₹8,750 a night
+• Traditional Family Chamber: Up to 4 guests, 2 queen beds, from ₹20,000 a night
 
 ### How much does a room cost?
 
 Our rooms start from these rates per night:
 • Banaras Heritage Chamber: from ₹7,500
-• Traditional Family Chamber: from ₹8,750
 • Ganga Heritage Chamber: from ₹10,000
 • Royal Courtyard Suite: from ₹13,750
 • Deluxe Heritage Suite: from ₹16,250
+• Traditional Family Chamber: from ₹20,000
 
 Festival dates such as Dev Deepawali cost more, and our team confirms the rate for your dates.
 
