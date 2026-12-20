@@ -2,7 +2,7 @@
 
 > A heritage stay in a family home in the old lanes behind Assi Ghat, Varanasi, about 200 m from the Ganga. Five heritage rooms gather around an open courtyard. The family believes the house to be centuries old; it was built the old Banaras way, with brick laid in surkhi (crushed brick-dust mortar) and finished in chuna lime plaster. Only a few guests stay at a time.
 
-Website: https://gulabimahal.com/
+Website: https://gi24x7.in/ (current home is https://gulabimahal.com/)
 Address: B1/184, Assi Ghat, Varanasi, Uttar Pradesh, India
 Phone and WhatsApp: +91 75250 33563
 Alternate number for calls: +91 75188 80976
@@ -39,3 +39,16 @@ All rooms have an ensuite bath. Rates are not published: they change with the se
 ## How to enquire
 
 Send dates, number of guests and a preferred room on WhatsApp or by email. The team replies with availability and the rate.
+
+## Pages
+
+- [Home](https://gi24x7.in/): rooms, story, experiences, location, questions and the enquiry form
+- [Home in Markdown](https://gi24x7.in/index.md): the full homepage as plain Markdown
+- [About us](https://gi24x7.in/about.html): the house, its heritage and how we host
+- [Contact](https://gi24x7.in/contact.html): phone, WhatsApp, email, address and directions
+- [Terms and privacy](https://gi24x7.in/terms.html): how enquiries work and what happens to your details
+- [Illustrated map of Varanasi](https://gi24x7.in/images/varanasi-guide.svg)
+
+## Optional
+
+- [Sitemap](https://gi24x7.in/sitemap.xml)

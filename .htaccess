@@ -1,0 +1,22 @@
+# Agent-friendly headers for Hostinger (Apache / LiteSpeed). Safe to remove if it ever causes trouble.
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+  AddType "text/markdown; charset=utf-8" .md
+  AddType "text/plain; charset=utf-8" .txt
+</IfModule>
+
+# Agents that ask for Markdown (Accept: text/markdown) get index.md for the homepage.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ index.md [L]
+</IfModule>
+
+# Point agents at llms.txt and the Markdown version (RFC 8288 Link header).
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header always merge Vary "Accept"
+  </FilesMatch>
+</IfModule>

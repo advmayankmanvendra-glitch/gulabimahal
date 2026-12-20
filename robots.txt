@@ -1,0 +1,7 @@
+# Gulabi Mahal Heritage Stay
+# Content signals: allowed for search and for AI answers that link back; not for AI model training.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://gi24x7.in/sitemap.xml

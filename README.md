@@ -38,3 +38,14 @@ The eight dawn-to-night tiles use `images/journey/` artwork. Four matching scene
 `images/varanasi-guide.svg` is a hand-authored, labelled orientation map, also embedded inline on the page. It includes eight ghats and seven landmarks, with keyboard-accessible Google Maps links, a separate Sarnath inset, and an explicitly approximate heritage stay marker. The map scrolls horizontally on small screens. It is not a navigation or scale map. Geographic context: https://varanasi.nic.in/tourist-places/ and https://varanasi.nic.in/adventures/ .
 
 Validation: JavaScript/JSON syntax, executed generation of all eight day and five experience cards with local asset checks, SVG XML parsing and all fifteen destination links. Browser rendering was not verified in this environment.
+
+## Agent-ready files (added 21 Dec 2026)
+
+- `robots.txt` (crawl policy, `Content-Signal: search=yes, ai-input=yes, ai-train=no`, sitemap pointer) and `sitemap.xml`.
+- `about.html`, `contact.html`, `terms.html` (terms and privacy), linked from the homepage footer.
+- `index.md`: the homepage as Markdown. `.htaccess` serves it for `Accept: text/markdown` and adds an RFC 8288 `Link` header (llms.txt, index.md, sitemap). Tested on Apache 2.4; Hostinger runs LiteSpeed, which reads the same rules.
+- Structured data in the homepage head is static: WebSite, WebPage, Organization, LodgingBusiness (rooms as HotelRoom, experiences as Service offers) and FAQPage. If FAQ answers change in the KB, update the FAQPage block too.
+- WebMCP: the page registers `get_property_info`, `ask_gulabi_mahal` and `prepare_stay_enquiry` with `navigator.modelContext` when a browser offers it, and the enquiry form carries `toolname`/`tooldescription`. Nothing is sent without the guest pressing Send.
+- No MCP Server Card: there is no MCP server to describe yet. If the CRM at api.gi24x7.in gets one, publish `/.well-known/mcp/server-card.json` pointing at it.
+
+**Domain:** these files use `https://gi24x7.in`. When the site moves to gulabimahal.com, replace it in `index.html` (canonical, og:url, JSON-LD), `about.html`, `contact.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `index.md`.
