@@ -84,6 +84,7 @@ input,select,textarea{font:16px Mukta,sans-serif;min-height:46px;padding:8px 12p
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;margin-top:32px}
 .room{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .room .pic{position:relative;aspect-ratio:3/2;background:var(--rose)}
+.room .pic .tag{position:absolute;left:10px;bottom:10px;background:#2a0f1bb3;color:#fde4ea;font-size:12px;padding:2px 8px;border-radius:999px}
 .room .pic img,.room .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .room .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .room .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:10px}
@@ -523,11 +524,43 @@ const dist=[["Assi Ghat",0.5],["Ganga Mahal",0.6],["Sankat Mochan Temple",1.8],[
 const gallery=[["varanasi_assi_ghat.jpg","Sunrise over the ghats","#d06d55"],["varanasi_boat_ride.jpg","A morning boat ride on the Ganga","#9b1f4c"],["varanasi_ganga_aarti.jpg","The evening Ganga aarti","#5c0f2d"]];
 
 const art=c=>`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="${c}"/><rect y="150" width="300" height="50" fill="#000" opacity=".15"/><path d="M95 200V95a55 55 0 0 1 110 0v105z" fill="#fff" opacity=".18"/><path d="M115 200V100a35 35 0 0 1 70 0v100z" fill="#ffd39a" opacity=".55"/><circle cx="150" cy="40" r="6" fill="#f2a516"/></svg>`;
-const fallback=el=>{el.classList.add('noimg');if(!el.querySelector('svg'))el.insertAdjacentHTML('beforeend',art(el.dataset.c||'#c95479'))};
+/* Drawn room scenes in the site's style, shown until the owner's room photos are in images/rooms/. */
+const bed=(x,w,{post=0,head='#7a3b1f',sheet='#fff6f8',throw:th='#e8577f'}={})=>`<g>
+${post?`<rect x="${x}" y="58" width="5" height="102" fill="${head}"/><rect x="${x+w-5}" y="58" width="5" height="102" fill="${head}"/><path d="M${x-4} 56h${w+8}v8h-${w+8}z" fill="${head}"/><path d="M${x+5} 64h${w-10}q-${w/2-5} 18-${w-10} 0z" fill="#fde4ea" opacity=".85"/><path d="M${x+5} 64q12 40 0 70h10q-4-40-10-70zM${x+w-5} 64q-12 40 0 70h-10q4-40 10-70z" fill="#fde4ea" opacity=".85"/>`:''}
+<path d="M${x} 150v-44q${w/2}-${head==='#7a3b1f'?26:18} ${w} 0v44z" fill="${head}"/>
+${head==='#7a3b1f'?`<g fill="#c98a4a">${[...Array(5)].map((_,i)=>`<circle cx="${x+w*(i+1)/6}" cy="112" r="3"/>`).join('')}</g><path d="M${x+8} 122h${w-16}" stroke="#c98a4a" stroke-width="2" stroke-dasharray="4 4"/>`:''}
+<rect x="${x-4}" y="128" width="${w+8}" height="24" rx="4" fill="${sheet}"/><rect x="${x+6}" y="120" width="${w/2-10}" height="12" rx="5" fill="#fff"/><rect x="${x+w/2+4}" y="120" width="${w/2-10}" height="12" rx="5" fill="#fff"/>
+<rect x="${x-4}" y="138" width="${w+8}" height="14" rx="3" fill="${th}"/><path d="M${x-4} 145h${w+8}" stroke="#f2a516" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="${x}" y="152" width="4" height="10" fill="#4a1d10"/><rect x="${x+w-4}" y="152" width="4" height="10" fill="#4a1d10"/></g>`;
+const room=(wall,floor,inner)=>`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1840"/><stop offset=".6" stop-color="#e98a7c"/><stop offset="1" stop-color="#ffd39a"/></linearGradient></defs>
+<rect width="300" height="200" fill="${wall}"/><rect width="300" height="16" fill="#000" opacity=".08"/>
+<rect y="160" width="300" height="40" fill="${floor}"/><path d="M0 172h300M0 186h300M40 160l-14 40M110 160l-6 40M190 160l6 40M260 160l14 40" stroke="#000" stroke-opacity=".08"/>
+<rect y="157" width="300" height="4" fill="#000" opacity=".1"/>${inner}</svg>`;
+const ROOM_ART={
+ ganga:()=>room('#f4b6c6','#d9a07a',`<path d="M150 158V64a52 52 0 0 1 104 0v94z" fill="url(#dusk)"/><rect x="150" y="122" width="104" height="36" fill="#b23a64"/><path d="M160 132q10-3 20 0M200 142q12-3 24 0" stroke="#ffd39a" stroke-opacity=".6"/>
+<path d="M176 132h36q-4 8-10 9h-16q-6-1-10-9z" fill="#3a0a1d"/><circle cx="226" cy="100" r="9" fill="#ffd39a"/>
+<path d="M150 158V64a52 52 0 0 1 104 0v94" fill="none" stroke="#fff6f8" stroke-width="7"/><path d="M152 140h100" stroke="#5c0f2d" stroke-width="3"/>${[160,172,184,196,208,220,232,244].map(x=>`<path d="M${x} 140v18" stroke="#5c0f2d" stroke-width="2"/>`).join('')}
+<path d="M142 50q-10 60 4 110h10V50z" fill="#e8577f"/><path d="M262 50q10 60-4 110h-10V50z" fill="#e8577f"/><ellipse cx='78' cy='178' rx='70' ry='11' fill='#9b1f4c' opacity='.45'/>${bed(22,112)}`),
+ court:()=>room('#f7c9d4','#c9906a',`${[0,1,2].map(i=>`<path d="M${150+i*48} 158V84a20 20 0 0 1 40 0v74z" fill="#9fd1a6"/><path d="M${150+i*48} 158V84a20 20 0 0 1 40 0v74" fill="none" stroke="#fff6f8" stroke-width="5"/>`).join('')}
+<path d="M150 150h136v8H150z" fill="#d88aa0"/><path d="M180 150q-6-26 4-36q8 14 4 36zM228 150q-8-22 2-30q8 12 6 30zM276 150q-6-18 2-26q6 10 4 26z" fill="#4f8f5a"/><rect x="174" y="138" width="16" height="14" fill="#c4572d"/><rect x="222" y="140" width="14" height="12" fill="#c4572d"/>
+${bed(14,104)}<g><rect x="122" y="132" width="22" height="20" rx="3" fill="#f2a516"/><rect x="122" y="126" width="22" height="8" rx="3" fill="#e8577f"/></g>`),
+ banaras:()=>room('#efc2a8','#b9784d',`<rect x="176" y="46" width="84" height="80" rx="4" fill="#7a3b1f"/><path d="M184 120V74a34 34 0 0 1 68 0v46z" fill="url(#dusk)"/>${[0,1,2,3].map(i=>`<path d="M${190+i*16} 120V68" stroke="#7a3b1f" stroke-width="3"/>`).join('')}<path d="M184 96h68" stroke="#7a3b1f" stroke-width="3"/>
+<path d="M170 46h96l-8-12h-80z" fill="#5a2a14"/><g fill="#c98a4a"><circle cx="186" cy="40" r="2.5"/><circle cx="218" cy="40" r="2.5"/><circle cx="250" cy="40" r="2.5"/></g>
+<ellipse cx='86' cy='178' rx='70' ry='11' fill='#7a3b1f' opacity='.45'/>${bed(30,112)}<rect x="156" y="130" width="22" height="30" fill="#7a3b1f"/><path d="M161 130l6-16 6 16z" fill="#ffd39a"/><circle cx="167" cy="112" r="10" fill="#ffd39a" opacity=".35"/>`),
+ deluxe:()=>room('#e9a7bf','#c98a66',`<g><path d="M150 0v22" stroke="#b8862e" stroke-width="2"/><path d="M128 28q22-12 44 0l-6 10h-32z" fill="#e8b84f"/>${[132,142,150,158,168].map(x=>`<path d="M${x} 38v8" stroke="#e8b84f" stroke-width="2"/><circle cx="${x}" cy="48" r="3" fill="#fff3c4"/>`).join('')}<circle cx="150" cy="40" r="26" fill="#ffd39a" opacity=".25"/></g>
+${bed(30,120,{post:1,head:'#5c0f2d',throw:'#f2a516'})}
+<g><path d="M196 160v-30q0-10 10-10h50q10 0 10 10v30z" fill="#9b1f4c"/><rect x="190" y="128" width="12" height="32" rx="5" fill="#7a1840"/><rect x="260" y="128" width="12" height="32" rx="5" fill="#7a1840"/><rect x="202" y="136" width="58" height="12" rx="4" fill="#c2456e"/><rect x="214" y="124" width="16" height="14" rx="3" fill="#f2a516"/></g>`),
+ family:()=>room('#f6bfcd','#d29b75',`<rect x="232" y="52" width="58" height="106" fill="url(#dusk)"/><path d="M232 70q29 14 58 0" stroke="#5c0f2d" fill="none"/><g fill="#ffd39a">${[238,248,258,268,278,288].map((x,i)=>`<circle cx="${x}" cy="${72+Math.sin(i)*4+i%2*2}" r="2"/>`).join('')}</g><rect x="232" y="128" width="58" height="30" fill="#d88aa0"/><path d="M232 52h58v106" fill="none" stroke="#fff6f8" stroke-width="6"/>
+<ellipse cx='115' cy='178' rx='60' ry='10' fill='#9b1f4c' opacity='.5'/>${bed(10,96,{head:'#9b1f4c'})}${bed(124,96,{head:'#9b1f4c',throw:'#f2a516'})}`)
+};
+const roomPic=r=>(ROOM_ART[r.id]||(()=>art(r.hue)))()+`<span class="tag">Illustration</span>`;
+
+const fallback=el=>{el.classList.add('noimg');if(!el.querySelector('svg')){const r=rooms.find(x=>x.id===el.dataset.room);el.insertAdjacentHTML('beforeend',r?roomPic(r):art(el.dataset.c||'#c95479'))}};
 const watchImgs=root=>root.querySelectorAll('img').forEach(im=>{const p=im.parentElement;const f=()=>fallback(p);if(im.complete&&im.naturalWidth===0)f();else im.addEventListener('error',f)});
 
 document.getElementById('roomGrid').innerHTML=rooms.map(r=>`<article class="room" id="room-${r.id}">
-<div class="pic" data-c="${r.hue}"><img src="images/${r.img}" alt="${r.name}" loading="lazy"></div>
+<div class="pic" data-c="${r.hue}" data-room="${r.id}"><img src="images/${r.img}" alt="${r.name}" loading="lazy"></div>
 <div class="body"><h3>${r.name}</h3><div class="meta"><span>${r.guests}</span><span>${r.bed}</span></div>
 <ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>
 <a class="btn" href="#contact" data-room="${r.id}">Ask about dates</a></div></article>`).join('');
