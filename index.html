@@ -174,6 +174,15 @@ footer a{color:#fff}
 .m .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 #askChips{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:0 16px 10px;flex:none}
 #askChips button,#askChips a{flex:none;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rose);background:transparent;color:var(--ink);font:500 15px Mukta,sans-serif;cursor:pointer}
+#askLive{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--pink);font-size:15px;flex:none}
+#askLive[hidden]{display:none}
+#askChips[hidden]{display:none}
+#askLive span{flex:1}
+#askLive span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#1f9d55;margin-right:8px}
+#askLive button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rose);background:transparent;color:var(--ink);font:500 14px Mukta,sans-serif;cursor:pointer}
+.m.note{align-self:center;background:none;color:var(--soft);font-size:14px;text-align:center;padding:2px 8px}
+.m .who{display:block;font-size:13px;font-weight:700;color:var(--rose)}
+#askBtn.new::after{content:"";position:absolute;top:6px;right:10px;width:12px;height:12px;border-radius:50%;background:#1f9d55;border:2px solid #fff}
 #askForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex:none}
 #askForm button{min-height:46px;padding:0 18px}
 #askTip{position:fixed;right:16px;bottom:80px;z-index:30;max-width:min(300px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px #2a0f1b40;padding:6px}
@@ -407,6 +416,7 @@ footer a{color:#fff}
 <section id="ask" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
   <div class="top"><b id="askTitle">Ask Gulabi Mahal<small>Quick answers about rooms, location and your stay</small></b><button type="button" id="askClose" aria-label="Close the assistant">&times;</button></div>
   <div id="askLog" aria-live="polite"></div>
+  <div id="askLive" hidden><span id="askLiveText"></span><button type="button" id="askLiveEnd">End chat</button></div>
   <div id="askChips" aria-label="Suggested questions"></div>
   <form id="askForm"><input id="askIn" autocomplete="off" aria-label="Type your question" placeholder="Type your question"><button class="btn" type="submit">Send</button></form>
   <p class="foot">Answers come from this website. Rates and availability are always confirmed by our team.</p>
@@ -552,7 +562,7 @@ const KB=[
   a:()=>'We have five rooms, each with an ensuite bath:\n'+rooms.map(r=>`• ${r.name}: ${r.guests}, ${r.bed}`).join('\n'),acts:[['See the rooms','#rooms'],['Plan my stay','@plan']]},
  {k:['where','address','location','located','map','maps','directions','find you','ghat','assi','river','ganga','how far','distance','near','nearby'],faq:3,q:'Where is Gulabi Mahal?',
   a:()=>`Gulabi Mahal Guest House, B1/184, Assi Ghat, Varanasi, Uttar Pradesh. We are in the lanes behind Assi Ghat, about ${km('Assi Ghat')} from the river, at the southern end of the ghats.`,acts:[['Open in Google Maps',MAPS],['All distances','#location']]},
- {k:['contact','phone','call','number','whatsapp','email','mail','talk','team','human','person','owner','manager','help'],a:'You can reach us on +91 75250 33563 (phone and WhatsApp), the second line +91 75188 80976, or gulabimahalguesthouse@gmail.com. WhatsApp is usually the quickest.',acts:[['WhatsApp us','@wa:Namaste'],['Call','tel:+917525033563']]},
+ {k:['contact','phone','call','number','whatsapp','email','mail','talk','team','human','person','owner','manager','help'],a:'You can reach us on +91 75250 33563 (phone and WhatsApp), the second line +91 75188 80976, or gulabimahalguesthouse@gmail.com. WhatsApp is usually the quickest.',acts:[['Talk to the team','@team'],['WhatsApp us','@wa:Namaste'],['Call','tel:+917525033563']]},
  {k:['how are you','how r u','how are u','how are you doing','how is it going','hows it going','how do you do','kaise ho','kaise hain','aap kaise'],w:3,a:'I am doing well, thank you for asking! I hope your day is going well too. How can I help with your stay? I can tell you about the rooms, how to reach us, boat rides or the aarti, or put your dates together for our team.'},
  {k:['are you a bot','are you human','are you real','are you a person','your name','who am i talking','who is this','robot','chatbot'],w:3,a:'I am the Gulabi Mahal assistant, a simple helper that answers from what is on this website. For anything I cannot answer, our team is happy to help on WhatsApp.',acts:[['WhatsApp our team','@wa:Namaste']]},
  {k:['good night','bye','goodbye','see you'],a:'Thank you for visiting. We hope to welcome you to Gulabi Mahal soon. Take care!'},
@@ -563,8 +573,8 @@ const norm=s=>' '+s.toLowerCase().replace(/wi-fi/g,'wifi').replace(/[^a-z0-9]+/g
 const findAnswer=q=>{const t=norm(q);let best=null,top=0;
   KB.forEach(e=>{let s=0;e.k.forEach(w=>{if(t.includes(' '+w+' '))s+=w.length});s*=(e.w||1);if(s>top){top=s;best=e}});return best};
 const text=e=>typeof e.a==='function'?e.a():e.a;
-const FALLBACK={a:'I can only answer from what is on this website, and I do not have that one. Our team can help on WhatsApp, and I will fill in your question for you.',acts:[['Ask on WhatsApp','@waq'],['Plan my stay','@plan']]};
-const CHIPS=[['Plan my stay','@plan'],['Rooms','What rooms do you have?'],['Rates','How much does a room cost?'],['From the airport','How do I get there from the airport?'],['Boat ride','Can you arrange a boat ride?'],['Talk to the team','@wa:Namaste']];
+const FALLBACK={a:'I can only answer from what is on this website, and I do not have that one. Our team can help on WhatsApp, and I will fill in your question for you.',acts:[['Ask on WhatsApp','@waq'],['Talk to the team','@team'],['Plan my stay','@plan']]};
+const CHIPS=[['Plan my stay','@plan'],['Rooms','What rooms do you have?'],['Rates','How much does a room cost?'],['From the airport','How do I get there from the airport?'],['Boat ride','Can you arrange a boat ride?'],['Talk to the team','@team']];
 
 const log=$('askLog'),panel=$('ask'),openBtn=$('askBtn');let lastQ='';
 const say=(who,msg,acts,extra)=>{const m=document.createElement('div');m.className='m '+who;m.textContent=msg;
@@ -581,9 +591,9 @@ const action=(label,to,cls)=>{let el;
 const chips=list=>{const c=$('askChips');c.replaceChildren();(list||CHIPS).forEach(([l,v])=>{
   const b=v.startsWith('@wa')?action(l,v,''):document.createElement('button');
   if(b.tagName==='BUTTON'){b.type='button';b.textContent=l;b.onclick=()=>v.startsWith('@')?run(v):ask(v)}c.append(b)})};
-const ask=q=>{q=q.trim();if(!q)return;say('me',q);lastQ=q;plan=null;
+const ask=q=>{q=q.trim();if(!q)return;if(live&&live.open)return liveSend(q);say('me',q);lastQ=q;plan=null;
   const e=findAnswer(q)||FALLBACK;say('bot',text(e),e.acts);chips()};
-const run=to=>{if(to==='@plan')startPlan()};
+const run=to=>{if(to==='@plan')startPlan();if(to==='@team')team();if(to==='@live')askName()};
 
 /* Stay planner: dates, guests and room, then a ready message for WhatsApp, email or the form. */
 let plan=null;
@@ -604,6 +614,54 @@ const finish=()=>{const t=stayText(plan),p=plan;
   f.onclick=()=>{$('fIn').value=p.a;$('fOut').value=p.b;$('fGuests').value=p.guests;$('fRoom').value=p.room;close(false);$('contact').scrollIntoView();$('fName').focus({preventScroll:true})};
   log.lastChild.querySelector('.acts').append(f);plan=null;chips()};
 
+/* ===== Live chat with the team, on the GI EVENTS pattern =====
+   Uses the CRM's public live chat routes (api.gi24x7.in). The team answers in the CRM's Live Chats page
+   or from their own WhatsApp (LIVE / TAKE / END, set up in the CRM). Offered only when the CRM says
+   someone is reachable; WhatsApp, call and email always stay. */
+const LIVE_KEY='gmLiveChat';let live=null,pollT=null;
+const chatKey=()=>{try{const k=sessionStorage.getItem('gmChatKey');if(k)return k}catch(_){}
+  const b=new Uint8Array(32);crypto.getRandomValues(b);const k=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem('gmChatKey',k)}catch(_){}return k};
+const api=async(path,body,ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(CRM_API+'/api/public/live-chat/'+path,body?{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_key:chatKey(),...body})}:{signal:c.signal});
+    const j=await r.json().catch(()=>({}));return {ok:r.ok,status:r.status,...j}}catch(_){return {ok:false,status:0}}finally{clearTimeout(t)}};
+const note=t=>{const m=say('bot',t);m.className='m note'};
+const ways=()=>say('bot','You can still reach us straight away:',[['WhatsApp us','@waq'],['Call','tel:+917525033563'],['Email','mailto:'+MAIL]]);
+const team=async()=>{say('me','Talk to the team');
+  const m=say('bot','Our team is happy to help. WhatsApp is usually the quickest, or you can call or email.',[['WhatsApp us','@waq'],['Call','tel:+917525033563'],['Email','mailto:'+MAIL]]);
+  if(!CRM_API)return;const r=await api('status',null,4000);
+  if(r.ok&&r.available){const b=action('Chat with our team now','@live','btn');m.querySelector('.acts').prepend(b);m.querySelectorAll('.acts .btn').forEach((x,i)=>{if(i)x.className='btn ghost'})}};
+const askName=()=>{if(live&&live.open)return;say('me','Chat with our team now');
+  const w=document.createElement('div');w.className='pick';const i=document.createElement('input');i.maxLength=40;i.placeholder='Your first name (optional)';i.setAttribute('aria-label','Your first name, optional');
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Start chat';
+  b.onclick=()=>{b.disabled=i.disabled=true;startLive(i.value.trim())};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.click()}};
+  w.append(i,b);say('bot','Lovely. What should our team call you?',null,w);i.focus()};
+const saveLive=()=>{try{live?sessionStorage.setItem(LIVE_KEY,JSON.stringify(live)):sessionStorage.removeItem(LIVE_KEY)}catch(_){}};
+const startLive=async name=>{note('Connecting you to our team...');
+  const r=await api('start',{name,page:/^\/[\w\-./]{0,200}$/.test(location.pathname)?location.pathname:'/',facts:{event:'Hotel stay',city:'Varanasi'},text:lastQ||''});
+  if(!r.ok||!r.status){note(r.error||'Live chat is not available just now.');ways();return}
+  live={open:true,status:r.status,team:r.team_name,after:-1,mine:{}};if(lastQ)live.mine.first=1;saveLive();show(r);loop()};
+const bar=()=>{const on=live&&live.open;$('askLive').hidden=!on;$('askChips').hidden=!!on;$('askIn').placeholder=on?'Type a message to our team':'Type your question';
+  if(on)$('askLiveText').textContent=live.status==='taken'?`Chatting with ${live.team||'our team'}${live.typing?' (typing...)':''}`:'Waiting for a team member to join...'};
+const show=r=>{if(!live)return;
+  (r.messages||[]).forEach(x=>{if(x.seq<=live.after)return;live.after=x.seq;
+    if(x.from==='visitor'){if(x.ref&&live.mine[x.ref])return;if(!x.ref&&live.mine.first){delete live.mine.first;return}say('me',x.text)}
+    else if(x.from==='team'){const m=say('bot',x.text),w=document.createElement('span');w.className='who';w.textContent=x.name||'Our team';m.prepend(w);if(panel.hidden)openBtn.classList.add('new')}
+    else note(x.text)});
+  if(r.status){live.status=r.status;if(r.team_name)live.team=r.team_name;live.typing=!!r.typing}
+  if(r.status&&!['waiting','taken'].includes(r.status)){live.open=false;clearTimeout(pollT);
+    note(r.status==='missed'?'Nobody from the team could join just now.':'The chat has ended. Thank you for talking with us.');if(r.status==='missed')ways();live=null;chips()}
+  saveLive();bar()};
+const loop=()=>{clearTimeout(pollT);if(!live||!live.open)return;
+  pollT=setTimeout(async()=>{const r=await api('poll',{after:live.after});
+    if(r.ok)show(r);else if(r.status===404){live=null;saveLive();bar();chips()}
+    if(live&&live.open){live.wait=r.ok?(document.hidden?60000:3500):(r.status===429?20000:8000);loop()}},live.wait||3500)};
+document.addEventListener('visibilitychange',()=>{if(live&&live.open&&!document.hidden){live.wait=500;loop()}});
+const liveSend=async t=>{const ref='v'+Date.now().toString(36);live.mine[ref]=1;say('me',t);
+  const r=await api('send',{text:t,ref,after:live.after});if(r.ok)show(r);else note(r.error||'That message did not go through. Please try again.')};
+$('askLiveEnd').onclick=async()=>{if(!live)return;const r=await api('end',{after:live.after});clearTimeout(pollT);if(r.ok)show(r);if(live){live=null;saveLive();bar();chips()}};
+// A chat already open in this tab carries on after a reload.
+try{const s=JSON.parse(sessionStorage.getItem(LIVE_KEY)||'null');if(s&&s.open&&CRM_API){live={...s,after:-1,mine:{},wait:10,restore:true}}}catch(_){}
+
 // The greeting carries a fold-out about Varanasi (owner, 20 Dec 2026).
 const KASHI=[
  'Varanasi, also called Kashi and Banaras, is one of the oldest living cities in the world. People have lived, prayed and traded here on the western bank of the Ganga for thousands of years. Mark Twain wrote that Benares is "older than history, older than tradition, older even than legend".',
@@ -621,7 +679,8 @@ const greet=()=>{const d=fold('About Varanasi and its heritage',KASHI);
   say('bot','',null,d);
   say('bot','',null,fold('What is a heritage stay?',HERITAGE));chips()};
 const open=(auto)=>{panel.hidden=false;openBtn.setAttribute('aria-expanded','true');
-  if(!log.childElementCount)greet();
+  if(!log.childElementCount){greet();if(live&&live.restore){delete live.restore;note('Your chat with our team:');bar();loop()}}
+  openBtn.classList.remove('new');
   if(auto!==true)$('askIn').focus()};
 const close=(refocus=true)=>{panel.hidden=true;openBtn.setAttribute('aria-expanded','false');try{sessionStorage.setItem('gmAskClosed','1')}catch(_){};if(refocus)openBtn.focus()};
 // Opens by itself a few seconds after arrival, once per visit; a guest who closed it is not asked again.
@@ -630,7 +689,8 @@ setTimeout(()=>{let closed=false;try{closed=!!sessionStorage.getItem('gmAskClose
   if(closed||!panel.hidden)return;
   if(matchMedia('(max-width:520px)').matches){const t=$('askTip');t.hidden=false}else open(true)},3000);
 $('askTip').onclick=e=>{if(e.target.closest('.x')){$('askTip').hidden=true;try{sessionStorage.setItem('gmAskClosed','1')}catch(_){};return}$('askTip').hidden=true;open()};
-openBtn.onclick=()=>{$('askTip').hidden=true;open()};$('askClose').onclick=()=>close();
+openBtn.onclick=()=>{$('askTip').hidden=true;open()};
+if(live&&live.restore)open(true);$('askClose').onclick=()=>close();
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('askIn').value;$('askIn').value='';ask(q)});
 

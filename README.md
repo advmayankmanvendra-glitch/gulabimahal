@@ -16,6 +16,10 @@ The enquiry form posts to the CRM at `https://api.gi24x7.in/api/leads` (the `CRM
 
 "Ask Gulabi Mahal" is rule-based (no outside AI), on the pattern of the GI EVENTS assistant. Its answers are the `KB` array in `index.html`, built only from facts on the page; the FAQ section and its search data are made from the same array. Anything not on the site is passed to the team on WhatsApp.
 
+## Live chat with the team
+
+"Talk to the team" checks the CRM (`GET /api/public/live-chat/status`). When someone is reachable it offers "Chat with our team now", which uses `POST /api/public/live-chat/start|poll|send|end`. The team answers on the CRM's Live Chats page or from their own WhatsApp (LIVE, TAKE C-101, END C-101). Set up on the CRM: Settings > Live chat (switch on), each person's WhatsApp number on the Live Chats page, and the Meta webhook `https://api.gi24x7.in/api/whatsapp/webhook`. WhatsApp, call and email are always offered as well.
+
 ## Hosting
 
 Static hosting of any kind. On Hostinger: Git deploy of this repository into `public_html` (or a subfolder for a demo).
