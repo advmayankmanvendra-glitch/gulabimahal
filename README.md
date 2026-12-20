@@ -49,3 +49,18 @@ Validation: JavaScript/JSON syntax, executed generation of all eight day and fiv
 - No MCP Server Card: there is no MCP server to describe yet. If the CRM at api.gi24x7.in gets one, publish `/.well-known/mcp/server-card.json` pointing at it.
 
 **Domain:** these files use `https://gi24x7.in`. When the site moves to gulabimahal.com, replace it in `index.html` (canonical, og:url, JSON-LD), `about.html`, `contact.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `index.md`.
+
+## Rates and direct booking (added 21 Dec 2026)
+
+Starting rates per room per night (owner approved): Banaras Heritage Chamber ₹7,500, Traditional Family Chamber ₹8,750, Ganga Heritage Chamber ₹10,000, Royal Courtyard Suite ₹13,750, Deluxe Heritage Suite ₹16,250. They live in the `rooms` array (`from`) and in the static JSON-LD, `llms.txt`, `index.md` and `about.html`.
+
+"Book now" and "Book this room" open a three-step booking dialog (dates, room, details). The request goes to the CRM as a lead (`event_type: "Hotel booking request"`, `metadata.intent: "booking_request"`, plus nights, arrival time and the rate shown). If the CRM cannot be reached, the guest gets the same request ready for WhatsApp or email. A stay is booked only once the team confirms it.
+
+**Live availability (for the CRM team).** The GI EVENTS CRM has no availability API today, so the dialog shows starting rates and "on request". When the CRM adds this route, the dialog uses it automatically, with no change to the site:
+
+```
+GET https://api.gi24x7.in/api/public/stays/availability?property=gulabimahal&check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&guests=2
+200 {"rooms":[{"id":"ganga","available":true,"nightly_rate":10000,"currency":"INR"}, {"id":"court","available":false}, ...]}
+```
+
+Room ids: ganga, court, banaras, deluxe, family. A room missing from the list, or with `available:false`, is shown as not available. `nightly_rate` is optional. Any error or timeout (6 s) falls back to starting rates. The site's origin must be in the CRM's ALLOWED_ORIGINS.

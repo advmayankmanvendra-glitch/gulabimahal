@@ -14,13 +14,13 @@ We welcome only a few guests at a time, the way a family receives its own. We he
 
 ## Heritage rooms
 
-Every room has an ensuite bath. Rates are not published: they change with the season and festivals, so the team quotes them for your dates. Room images on the website are AI concept illustrations, not photographs.
+Every room has an ensuite bath. Rates below are starting rates per room per night; festival dates such as Dev Deepawali cost more, and the team confirms the rate for your dates. Book direct at https://gi24x7.in/ (Book now). Room images on the website are AI concept illustrations, not photographs.
 
-- **Ganga Heritage Chamber**: 2 guests, 1 king bed. Named for the river, with a balcony that catches the breeze off the Ganga. Features: Balcony with a breeze off the river, Ensuite bathroom, Air conditioning.
-- **Royal Courtyard Suite**: 2 to 3 guests, 1 king bed and a daybed. Lime-plaster arches look onto the courtyard garden, the heart of the house. Features: Looks onto the courtyard garden, Lime-plaster arches, High-speed Wi-Fi.
-- **Banaras Heritage Chamber**: 2 guests, 1 queen bed. Carved teakwood in a quiet inner wing, in the spirit of old Banaras. Features: Carved teakwood decor, Quiet inner wing, Organic bath toiletries.
-- **Deluxe Heritage Suite**: 2 guests, 1 four-poster king bed. A four-poster bed beneath an antique chandelier, with room to sit and linger. Features: Separate seating area, Antique chandelier, Kettle for tea and coffee.
-- **Traditional Family Chamber**: Up to 4 guests, 2 queen beds. Two beds, two baths and a private terrace, for families and pilgrims travelling together. Features: Private terrace access, Two ensuite bathrooms, Suits families and pilgrim groups.
+- **Ganga Heritage Chamber**: from ₹10,000 per night. 2 guests, 1 king bed. Named for the river, with a balcony that catches the breeze off the Ganga. Features: Balcony with a breeze off the river, Ensuite bathroom, Air conditioning.
+- **Royal Courtyard Suite**: from ₹13,750 per night. 2 to 3 guests, 1 king bed and a daybed. Lime-plaster arches look onto the courtyard garden, the heart of the house. Features: Looks onto the courtyard garden, Lime-plaster arches, High-speed Wi-Fi.
+- **Banaras Heritage Chamber**: from ₹7,500 per night. 2 guests, 1 queen bed. Carved teakwood in a quiet inner wing, in the spirit of old Banaras. Features: Carved teakwood decor, Quiet inner wing, Organic bath toiletries.
+- **Deluxe Heritage Suite**: from ₹16,250 per night. 2 guests, 1 four-poster king bed. A four-poster bed beneath an antique chandelier, with room to sit and linger. Features: Separate seating area, Antique chandelier, Kettle for tea and coffee.
+- **Traditional Family Chamber**: from ₹8,750 per night. Up to 4 guests, 2 queen beds. Two beds, two baths and a private terrace, for families and pilgrims travelling together. Features: Private terrace access, Two ensuite bathrooms, Suits families and pilgrim groups.
 
 ## Experiences
 
@@ -61,15 +61,22 @@ Approximate road distances:
 ### What rooms do you have?
 
 We have five rooms, each with an ensuite bath:
-• Ganga Heritage Chamber: 2 guests, 1 king bed
-• Royal Courtyard Suite: 2 to 3 guests, 1 king bed and a daybed
-• Banaras Heritage Chamber: 2 guests, 1 queen bed
-• Deluxe Heritage Suite: 2 guests, 1 four-poster king bed
-• Traditional Family Chamber: Up to 4 guests, 2 queen beds
+• Ganga Heritage Chamber: 2 guests, 1 king bed, from ₹10,000 a night
+• Royal Courtyard Suite: 2 to 3 guests, 1 king bed and a daybed, from ₹13,750 a night
+• Banaras Heritage Chamber: 2 guests, 1 queen bed, from ₹7,500 a night
+• Deluxe Heritage Suite: 2 guests, 1 four-poster king bed, from ₹16,250 a night
+• Traditional Family Chamber: Up to 4 guests, 2 queen beds, from ₹8,750 a night
 
 ### How much does a room cost?
 
-We do not publish fixed rates, because they change with the season and festivals. Tell us your dates and we will reply with the rate for your stay.
+Our rooms start from these rates per night:
+• Banaras Heritage Chamber: from ₹7,500
+• Traditional Family Chamber: from ₹8,750
+• Ganga Heritage Chamber: from ₹10,000
+• Royal Courtyard Suite: from ₹13,750
+• Deluxe Heritage Suite: from ₹16,250
+
+Festival dates such as Dev Deepawali cost more, and our team confirms the rate for your dates.
 
 ### Where is Gulabi Mahal?
 
@@ -93,7 +100,7 @@ Yes. Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the te
 
 ## Plan your stay
 
-Send your dates, number of guests and a preferred room. The team replies with availability and the rate. WhatsApp is usually the quickest.
+Book direct on the website (Book now): choose dates, a room and send a booking request. The team confirms availability and the rate on WhatsApp or email. You can also enquire directly: WhatsApp is usually the quickest.
 
 - Phone and WhatsApp: +91 75250 33563 ([WhatsApp](https://wa.me/917525033563))
 - Alternate number for calls: +91 75188 80976
