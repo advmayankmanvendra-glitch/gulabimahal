@@ -25,6 +25,7 @@ Every room has an ensuite bath. Rates below are starting rates per room per nigh
 ## Experiences
 
 - **A private puja at Assi Ghat**: Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the temple on Assi Ghat. Sit before the shrine as the mantras rise, the bells ring and the diyas are lit, and carry the blessing of Kashi home with you.
+- **An exclusive visit to Ramnagar Fort**: Cross the Ganga to Ramnagar Fort, the 18th-century sandstone seat of the Maharajas of Banaras, on a visit arranged only for Gulabi Mahal guests. Walk its riverside courtyards and the royal museum of vintage cars, palanquins and old arms, and see Kashi from the far bank.
 - **Boat ride on the Ganga**: Meet the Ganga at sunrise or sunset with an authorised boatman, booked for you at a fair rate.
 - **Evening Ganga aarti**: Join the lamps, bells and chants of the aarti at Assi Ghat a few minutes away, or watch from a boat at Dashashwamedh Ghat.
 - **Old city and temple walks**: Wander the old lanes with a guide to Sankat Mochan and Kashi Vishwanath, as pilgrims have for centuries.
@@ -37,7 +38,7 @@ Every room has an ensuite bath. Rates below are starting rates per room per nigh
 - Sunrise: A boat on the Ganga. Drift north past the ghats as the light comes up, with an authorised boatman we book for you.
 - Morning: Lanes and temples. Walk through the old lanes to Sankat Mochan, or further to Kashi Vishwanath with a guide.
 - Midday: Cool rooms, quiet courtyard. Retreat behind walls of surkhi and lime plaster, built to keep rooms cool while the city is at its hottest.
-- Afternoon: Sarnath. Take a car about 12 km to Sarnath, where the Buddha gave his first sermon.
+- Afternoon: Sarnath or Ramnagar. Take a car about 12 km to Sarnath, where the Buddha gave his first sermon, or cross the river to Ramnagar Fort on a visit arranged only for our guests.
 - Sunset: The ghats at golden hour. Stroll the river front or take a second boat ride as the sun drops behind the city.
 - Evening: Ganga aarti. Watch the aarti at Assi Ghat, or by boat at Dashashwamedh among hundreds of floating lamps.
 - Night: Home to the courtyard. The lanes fall quiet and the old house settles under the stars. Tomorrow the river begins again at dawn.
@@ -97,6 +98,10 @@ Yes. Meet the Ganga at sunrise or sunset with an authorised boatman, booked for 
 ### Can you arrange a puja at Assi Ghat?
 
 Yes. Exclusively for Gulabi Mahal guests, we arrange a ceremonial puja at the temple on Assi Ghat. Sit before the shrine as the mantras rise, the bells ring and the diyas are lit, and carry the blessing of Kashi home with you. The temple is on Assi Ghat, about 200 m from the house. Tell us your dates and our team will plan the puja with you.
+
+### Can you arrange a visit to Ramnagar Fort?
+
+Yes. Cross the Ganga to Ramnagar Fort, the 18th-century sandstone seat of the Maharajas of Banaras, on a visit arranged only for Gulabi Mahal guests. Walk its riverside courtyards and the royal museum of vintage cars, palanquins and old arms, and see Kashi from the far bank. Tell us your dates and our team will plan the visit with you.
 
 ## Plan your stay
 
