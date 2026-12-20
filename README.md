@@ -30,3 +30,11 @@ Static hosting of any kind. On Hostinger: Git deploy of this repository into `pu
 
 The hero uses an SVG image with three CSS-animated flame/glow overlays. A pause button, reduced-motion preference, page visibility and intersection visibility control the animation. Mobile shows the scene above the text to keep both readable. No animation library or video download is needed.
 
+
+## Journey, experiences and Varanasi guide
+
+The eight dawn-to-night tiles use `images/journey/` artwork. Four matching scenes are reused by the five experience cards; the fifth has a dedicated arrival image. All nine images are lazy-loaded WebP illustrations. Mobile day tiles stack so every moment remains visible.
+
+`images/varanasi-guide.svg` is a hand-authored, labelled orientation map, also embedded inline on the page. It includes eight ghats and seven landmarks, with keyboard-accessible Google Maps links, a separate Sarnath inset, and an explicitly approximate guesthouse marker. The map scrolls horizontally on small screens. It is not a navigation or scale map. Geographic context: https://varanasi.nic.in/tourist-places/ and https://varanasi.nic.in/adventures/ .
+
+Validation: JavaScript/JSON syntax, executed generation of all eight day and five experience cards with local asset checks, SVG XML parsing and all fifteen destination links. Browser rendering was not verified in this environment.

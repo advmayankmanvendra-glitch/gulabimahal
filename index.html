@@ -256,6 +256,27 @@ footer a{color:#fff}
 @media(max-width:600px){.hero svg.heritage-scene{height:280px}.hero .hero-shade{height:280px;background:linear-gradient(0deg,#350c2355,transparent 65%)}.hero .copy{padding:32px 20px 34px}.hero h1{font-size:36px}.ambience-toggle{top:218px;bottom:auto;left:20px}.hero p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.lamp-flame,.lamp-glow{animation:none!important}.ambience-toggle{display:none}}
 
+
+/* Image-led experiences and the eight moments of a Banaras day. */
+.exps article{padding:0;overflow:hidden;border:1px solid #ffffff18}
+.experience-photo,.moment-photo{position:relative;overflow:hidden;background:#351329;aspect-ratio:3/2}
+.experience-photo img,.moment-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.experience-body{padding:22px}.exps .experience-body svg{width:35px;height:35px;margin-bottom:8px}
+.exps article:hover .experience-photo img,.tl li:hover .moment-photo img{transform:scale(1.035)}
+.moment-photo .moment-label{position:absolute;left:14px;bottom:12px;border:1px solid #ffffff50;border-radius:30px;padding:3px 13px;background:#2a0f1be6;color:#fff3de;font-size:14px;font-weight:700}
+.tl{gap:22px}.tl .txt{padding:22px}.tl h3{line-height:1.3}.tl li{border:1px solid var(--line)}
+.art-note{font-size:13px;color:var(--soft);margin-top:18px}.exp .art-note{color:#e5bdca}
+.ghatmap{grid-template-columns:1fr;gap:32px}.map-heading{max-width:760px}.map-heading .eyebrow{color:var(--rose);letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700}
+.map-frame{overflow:auto;border-radius:24px;border:1px solid #c8a781;background:#fbf2df;box-shadow:0 18px 60px #5c0f2d12}
+#ghatMap{min-width:720px;border-radius:0}#ghatMap svg{display:block;width:100%;height:auto}
+#ghatMap a{cursor:pointer}#ghatMap a:hover .map-label,#ghatMap a:focus .map-label{fill:#a22150;text-decoration:underline}
+#ghatMap a:focus{outline:3px solid #a22150;outline-offset:4px}
+.glist{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.glist li{font-size:16px}.glist span{font-size:15px}
+.map-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.map-actions .btn.ghost{color:var(--ink)}
+@media(max-width:900px){.glist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tl{display:grid;grid-template-columns:1fr;overflow:visible}.tl li{width:100%}.glist{grid-template-columns:1fr}.moment-photo{aspect-ratio:16/10}.map-frame{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.exps article:hover .experience-photo img,.tl li:hover .moment-photo img{transform:none}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Gulabi Mahal Guest House","url":"https://gulabimahal.com/","telephone":"+91-7525033563","email":"gulabimahalguesthouse@gmail.com","address":{"@type":"PostalAddress","streetAddress":"B1/184, Assi Ghat","addressLocality":"Varanasi","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"numberOfRooms":5,"description":"A heritage guest house in the lanes behind Assi Ghat, Varanasi, with five rooms around a central courtyard."}
@@ -336,7 +357,7 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>Experiences we arrange</h2>
     <p class="lede">Ask at the desk, or add a note to your enquiry and we will plan it before you arrive.</p>
-    <div class="exps" id="expGrid"></div>
+    <div class="exps" id="expGrid"></div><p class="art-note">Illustrative scenes inspired by Varanasi.</p>
   </div>
 </section>
 
@@ -344,7 +365,7 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>A day at Gulabi Mahal</h2>
     <p class="lede">From the first chants at Assi Ghat to the lamps of the evening aarti, the river sets the rhythm of the day. Here is one way to spend it.</p>
-    <ol class="tl" id="dayList"></ol>
+    <ol class="tl" id="dayList"></ol><p class="art-note">AI-created illustrations capture the mood of each moment; property scenes are concepts.</p>
   </div>
 </section>
 
@@ -366,9 +387,34 @@ footer a{color:#fff}
     </div>
   </div>
   <div class="ghatmap">
+    <div class="map-heading"><p class="eyebrow">Explore the city</p><h3>Kashi, all around you</h3><p class="lede">The river, the ghats and the places that give Banaras its character. Begin at Assi, then follow your curiosity.</p></div>
     <figure>
-      <div id="ghatMap" role="img" aria-label="A drawn map of the ghats of Varanasi along the Ganga, from Assi Ghat in the south, where Gulabi Mahal stands, north past Dashashwamedh and Manikarnika to Raj Ghat"></div>
-      <figcaption>A drawn guide, not to scale.</figcaption>
+      <div class="map-frame" tabindex="0" role="region" aria-label="Scrollable illustrated map of Varanasi"><div id="ghatMap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1060" role="group" aria-labelledby="varanasiMapTitle varanasiMapDesc">
+<title id="varanasiMapTitle">Varanasi: a city along the sacred river</title><desc id="varanasiMapDesc">Illustrated orientation map, not to scale. North is up. The western riverbank ghats run from Assi in the south to Raj Ghat in the north. Sarnath is shown in a northeast inset; Ramnagar Fort is across the river. Each landmark links to a Google Maps search.</desc>
+<defs>
+ <pattern id="mapPaper" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#fbf2df"/><circle cx="3" cy="3" r=".7" fill="#d7bf95" opacity=".35"/></pattern>
+ <linearGradient id="mapRiver" x2="1" y2="1"><stop stop-color="#a6c8bd"/><stop offset="1" stop-color="#3c817f"/></linearGradient>
+ <g id="mapTemple" stroke="#8c5137" stroke-width="2" stroke-linejoin="round"><path d="M-27 0h54v-27H-27z" fill="#dca16c"/><path d="M-17-27l4-14 5-10 8-24 8 24 5 10 4 14z" fill="#ecc38a"/><path d="M-19-32h38M-14-43h28M-9-55H9"/><path d="M0-76v-14l17 5-17 5" fill="#9b1f4c"/><path d="M-7 0v-17a7 7 0 0 1 14 0V0" fill="#744232"/></g>
+ <g id="mapTree"><path d="M0 0v-28" stroke="#8c7151" stroke-width="4"/><ellipse cy="-33" rx="17" ry="23" fill="#7d9470"/><ellipse cx="-8" cy="-29" rx="10" ry="14" fill="#9ca681"/></g>
+ <g id="mapBoat"><path d="M-28 0h56q-7 14-28 14T-28 0" fill="#623d37"/><path d="M-20 3h40M-14 7h28" stroke="#cd9e64" stroke-width="2"/><path d="M0 0v-22l24 22" stroke="#744a3d" stroke-width="2" fill="#f0d2a2"/></g>
+ <g id="mapGhat" stroke="#a26d55" stroke-width="2"><path d="M-18-11h36v24h-36z" fill="#e9b897"/><path d="M-18-5h36M-18 1h36M-18 7h36"/></g>
+</defs>
+<rect width="1100" height="1060" fill="url(#mapPaper)"/><rect x="18" y="18" width="1064" height="1024" rx="20" fill="none" stroke="#bf9562"/><rect x="27" y="27" width="1046" height="1006" rx="16" fill="none" stroke="#decaa7"/>
+<text x="68" y="92" font-family="Georgia,serif" font-size="46" fill="#68233a">VARANASI</text><text x="70" y="123" font-family="sans-serif" font-size="15" letter-spacing="3" fill="#8c7151">KASHI · BANARAS · THE CITY OF LIGHT</text>
+<path d="M650 172C760 360 772 565 672 785Q635 870 580 970L780 970Q862 834 892 740C970 500 942 330 829 172Z" fill="url(#mapRiver)"/>
+<path d="M650 172C760 360 772 565 672 785Q635 870 580 970" fill="none" stroke="#d1a77d" stroke-width="10"/>
+<path d="M829 172C942 330 970 500 892 740Q862 834 780 970" fill="none" stroke="#e7d3a7" stroke-width="18"/>
+<path d="M640 185C734 365 743 568 645 790Q600 886 552 961" fill="none" stroke="#a87055" stroke-width="2" stroke-dasharray="3 7"/>
+<g fill="none" stroke="#fff5de" opacity=".45" stroke-width="2"><path d="M780 315q24-8 48 0t48 0M805 490q24-8 48 0t48 0M766 668q24-8 48 0t48 0M710 844q24-8 48 0t48 0"/></g>
+<text x="829" y="570" transform="rotate(-82 829 570)" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-style="italic" fill="#f9eed8">Ganga</text>
+<text x="1000" y="540" transform="rotate(-90 1000 540)" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#aa9064">EASTERN SAND BANK</text>
+<g fill="none" stroke="#dcc4a1" stroke-width="9" stroke-linecap="round"><path d="M168 272Q350 300 445 406T533 700L480 908"/><path d="M120 565Q350 520 605 575"/><path d="M145 820Q350 770 600 786"/></g>
+<g fill="none" stroke="#fff8ea" stroke-width="3"><path d="M168 272Q350 300 445 406T533 700L480 908"/><path d="M120 565Q350 520 605 575"/><path d="M145 820Q350 770 600 786"/></g>
+<text x="116" y="467" font-family="Georgia,serif" font-size="25" font-style="italic" fill="#b89578">The old city</text>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Raj%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Raj Ghat on Google Maps"><rect x="441" y="221" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(681 245)"/><text class="map-label" x="651" y="251" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Raj Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Panchganga%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Panchganga Ghat on Google Maps"><rect x="473" y="301" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(713 325)"/><text class="map-label" x="683" y="331" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Panchganga Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Manikarnika%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Manikarnika Ghat on Google Maps"><rect x="494" y="381" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(734 405)"/><text class="map-label" x="704" y="411" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Manikarnika Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Dashashwamedh%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Dashashwamedh Ghat on Google Maps"><rect x="495" y="481" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(735 505)"/><text class="map-label" x="705" y="511" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Dashashwamedh Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kedar%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Kedar Ghat on Google Maps"><rect x="482" y="576" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(722 600)"/><text class="map-label" x="692" y="606" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Kedar Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Harishchandra%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Harishchandra Ghat on Google Maps"><rect x="464" y="656" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(704 680)"/><text class="map-label" x="674" y="686" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Harishchandra Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Tulsi%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Tulsi Ghat on Google Maps"><rect x="435" y="735" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(675 759)"/><text class="map-label" x="645" y="765" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Tulsi Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Assi%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Assi Ghat on Google Maps"><rect x="401" y="814" width="270" height="48" rx="12" fill="#fff8e9" opacity=".94"/><use href="#mapGhat" transform="translate(641 838)"/><text class="map-label" x="611" y="844" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Assi Ghat</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Kashi%20Vishwanath%20Temple%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Kashi Vishwanath Temple on Google Maps"><use href="#mapTemple" transform="translate(395 435)"/><text class="map-label" x="395" y="463" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Kashi Vishwanath</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sankat%20Mochan%20Temple%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Sankat Mochan Temple on Google Maps"><use href="#mapTemple" transform="translate(235 727)"/><text class="map-label" x="235" y="755" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Sankat Mochan</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Banaras%20Hindu%20University%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Banaras Hindu University on Google Maps"><g transform="translate(245 925)" stroke="#a27750" stroke-width="2"><rect x="-56" y="-45" width="112" height="45" fill="#ead0a0"/><path d="M-65-45h130l-15-17H-50z" fill="#bd845b"/><path d="M-15 0v-28a15 15 0 0 1 30 0V0" fill="#83553e"/><path d="M-43-20v-15M43-20v-15" stroke-width="9"/></g><text class="map-label" x="245" y="954" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Banaras Hindu University</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Gulabi%20Mahal%20Guest%20House%20Assi%20Ghat%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Gulabi Mahal Guest House on Google Maps"><g transform="translate(440 858)"><path d="M0 0c-28-30-34-45-34-58a34 34 0 0 1 68 0C34-45 28-30 0 0Z" fill="#9b1f4c"/><path d="M-13-46v-17a13 13 0 0 1 26 0v17" fill="none" stroke="#fff0d0" stroke-width="5"/><circle cy="-84" r="4" fill="#e5ad45"/></g><text class="map-label" x="439" y="890" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="#633345">Gulabi Mahal</text><text x="439" y="913" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#9b1f4c">YOUR HOME NEAR ASSI</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Varanasi%20Junction%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Varanasi Junction on Google Maps"><g transform="translate(200 255)" stroke="#7e5b47" stroke-width="2"><rect x="-47" y="-39" width="94" height="39" fill="#dbb589"/><path d="M-56-39l56-28 56 28Z" fill="#b68061"/><circle cy="-44" r="9" fill="#fff8e5"/><path d="M0-50v7h6"/><path d="M-9 0v-20h18V0" fill="#7e5b47"/></g><text class="map-label" x="200" y="283" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Varanasi Junction</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sarnath%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Sarnath on Google Maps"><rect x="785" y="54" width="250" height="145" rx="16" fill="#f1e4c8" stroke="#c4a374"/><g transform="translate(846 149)" stroke="#9b7650" stroke-width="2"><path d="M-29 0v-47q29-14 58 0V0Z" fill="#c6a06d"/><path d="M-29-20h58M-29-13h58M-29-6h58"/><ellipse cy="-47" rx="29" ry="9" fill="#d9bc89"/></g><text class="map-label" x="946" y="113" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="#633345">Sarnath</text><text x="946" y="138" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#876d4f">NORTHEAST EXCURSION</text><text x="910" y="177" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#876d4f">Inset · beyond the riverfront map</text></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Ramnagar%20Fort%20Varanasi" target="_blank" rel="noopener noreferrer" aria-label="Find Ramnagar Fort on Google Maps"><g transform="translate(938 870)" stroke="#9f7756" stroke-width="2"><rect x="-52" y="-55" width="104" height="55" fill="#d8b48b"/><path d="M-60-55h120v-10H-60z" fill="#b98562"/><path d="M-52-55v-25h23v25M29-55v-25h23v25" fill="#e1c09a"/><path d="M-12 0v-30a12 12 0 0 1 24 0V0" fill="#855b44"/><path d="M-35-20v-14M35-20v-14" stroke-width="7"/></g><text class="map-label" x="938" y="897" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="600" fill="#633345">Ramnagar Fort</text><text x="938" y="920" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#876d4f">ACROSS THE GANGA</text></a><use href="#mapTree" transform="translate(96 350)"/><use href="#mapTree" transform="translate(292 345)"/><use href="#mapTree" transform="translate(154 650)"/><use href="#mapTree" transform="translate(340 650)"/><use href="#mapTree" transform="translate(116 907)"/><use href="#mapTree" transform="translate(360 965)"/><use href="#mapTree" transform="translate(993 680)"/><use href="#mapTree" transform="translate(990 745)"/><use href="#mapBoat" transform="translate(824 365) rotate(-20)"/><use href="#mapBoat" transform="translate(807 717) rotate(-20)"/><use href="#mapBoat" transform="translate(739 918) rotate(-20)"/><g transform="translate(1000 260)"><circle r="34" fill="#fff8e8" stroke="#c4a374"/><path d="M0-24L9 12 0 5-9 12Z" fill="#7b3448"/><text y="-42" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#633345">N</text></g>
+<path d="M70 990H1030" stroke="#d5bb91"/><text x="70" y="1018" font-family="sans-serif" font-size="15" fill="#806a52">ILLUSTRATED ORIENTATION GUIDE · NOT TO SCALE</text><text x="1030" y="1018" text-anchor="end" font-family="sans-serif" font-size="15" fill="#806a52">Select a landmark for Google Maps ↗</text></svg></div></div>
+      <figcaption>Illustrated orientation guide, not to scale. Landmark and guesthouse positions are approximate; select a name for Google Maps. On a phone, swipe across the map.</figcaption>
+      <div class="map-actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Varanasi+ghats" target="_blank" rel="noopener noreferrer">Explore Varanasi on Maps ↗</a><a class="btn ghost" href="images/varanasi-guide.svg" target="_blank" rel="noopener noreferrer">Open illustrated map ↗</a></div>
     </figure>
     <div>
       <h3>Along the ghats</h3>
@@ -511,7 +557,8 @@ document.getElementById('roomGrid').innerHTML=rooms.map(r=>`<article class="room
 <ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>
 <a class="btn" href="#contact" data-room="${r.id}">Ask about dates</a></div></article>`).join('');
 
-document.getElementById('expGrid').innerHTML=exps.map(e=>`<article><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p></article>`).join('');
+const experienceImages=['sunrise','evening','morning','afternoon','arrival'];
+document.getElementById('expGrid').innerHTML=exps.map((e,i)=>`<article><div class="experience-photo"><img src="images/journey/${experienceImages[i]}.webp" alt="Illustration: ${e.t}" width="900" height="600" loading="lazy" decoding="async"></div><div class="experience-body"><svg viewBox="0 0 56 56" aria-hidden="true">${e.i}</svg><h3>${e.t}</h3><p>${e.d}</p></div></article>`).join('');
 
 const max=Math.max(...dist.map(d=>d[1]));
 document.getElementById('dist').innerHTML=dist.map(([n,k])=>`<div class="row${k<1?' near':''}"><span>${n}</span><div class="bar"><i style="width:${Math.max(3,k/max*100)}%"></i></div><b>${k<1?k*1000+' m':k+' km'}</b></div>`).join('');
@@ -754,7 +801,7 @@ if(live&&live.restore)open(true);$('askClose').onclick=()=>close();
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('askIn').value;$('askIn').value='';ask(q)});
 
-/* A day at Gulabi Mahal: a sky that moves from dawn to night across the cards. */
+/* A day at Gulabi Mahal: eight illustrated moments, from dawn to night. */
 const DAY=[
  ['Dawn','Subah-e-Banaras','Walk a few minutes to Assi Ghat for the morning programme of chants, music and the first aarti of the day.',['#3b1e4f','#f6a46a'],.82,'sun'],
  ['Sunrise','A boat on the Ganga','Drift north past the ghats as the light comes up, with an authorised boatman we book for you.',['#f6a46a','#ffd39a'],.55,'sun'],
@@ -764,30 +811,9 @@ const DAY=[
  ['Sunset','The ghats at golden hour','Stroll the river front or take a second boat ride as the sun drops behind the city.',['#f2a516','#c2456e'],.66,'sun'],
  ['Evening','Ganga aarti','Watch the aarti at Assi Ghat, or by boat at Dashashwamedh among hundreds of floating lamps.',['#9b1f4c','#3a0a1d'],.5,'diya'],
  ['Night','Back to Gulabi Mahal','The lanes fall quiet and the courtyard is yours. Tomorrow the river starts again at dawn.',['#2a0f1b','#12060b'],.3,'moon']];
-const skyArt=([w,lab,,],i)=>{const [a,b]=DAY[i][3],h=DAY[i][4],k=DAY[i][5],y=Math.round(84-h*80),x=40+i*30;
-  const orb=k==='moon'?`<circle cx="${x}" cy="${y}" r="11" fill="#fbe9ee"/><circle cx="${x+5}" cy="${y-3}" r="10" fill="${a}"/>`:k==='diya'?`<path d="M${x-12} 70h24l-4 6h-16z" fill="#f2a516"/><path d="M${x} 46q8 10 0 22-8-12 0-22z" fill="#ffc86b"/>`:`<circle cx="${x}" cy="${y}" r="14" fill="#ffd39a"/><circle cx="${x}" cy="${y}" r="22" fill="#ffd39a" opacity=".25"/>`;
-  const stars=k==='moon'||k==='diya'?[[30,20],[120,14],[190,30],[260,18]].map(([sx,sy])=>`<circle cx="${sx}" cy="${sy}" r="1.4" fill="#fff" opacity=".7"/>`).join(''):'';
-  return `<svg viewBox="0 0 300 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="dg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="92" fill="url(#dg${i})"/>${stars}${orb}<path d="M0 80h300v12H0z" fill="#5c0f2d" opacity=".35"/><path d="M0 84q25-4 50 0t50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-opacity=".3" fill="none"/></svg>`};
-$('dayList').innerHTML=DAY.map((d,i)=>`<li class="rv"><div class="sky">${skyArt(d,i)}</div><div class="txt"><span class="when">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p></div></li>`).join('');
+const momentImages=['dawn','sunrise','morning','midday','afternoon','sunset','evening','night'];
+$('dayList').innerHTML=DAY.map((d,i)=>`<li class="rv"><div class="moment-photo"><img src="images/journey/${momentImages[i]}.webp" alt="Illustration: ${d[1]}" width="900" height="600" loading="lazy" decoding="async"><span class="moment-label">${d[0]}</span></div><div class="txt"><h3>${d[1]}</h3><p>${d[2]}</p></div></li>`).join('');
 
-/* Drawn map of the ghats: the west bank as one curve, ghats along it, landmarks inland. */
-{const P=t=>{const u=1-t;return[u*u*250+2*u*t*400+t*t*250,u*u*660+2*u*t*350+t*t*40]};
- const ghats=[['Assi Ghat',.03,1],['Tulsi Ghat',.1],['Harishchandra Ghat',.3],['Kedar Ghat',.37],['Dashashwamedh Ghat',.52,1],['Manikarnika Ghat',.61],['Panchganga Ghat',.71],['Raj Ghat',.95]];
- const bank=`M250 660 Q400 350 250 40`;
- const steps=ghats.map(([n,t,big])=>{const[x,y]=P(t);return `<g><rect x="${x-3}" y="${y-7}" width="16" height="14" rx="2" fill="#e9a3b4"/><path d="M${x+1} ${y-3}h10M${x+1} ${y+1}h10M${x+1} ${y+5}h10" stroke="#a9506c" stroke-width="1.5"/><text class="gl" x="${x+22}" y="${y+6}" font-size="${big?19:16}" font-weight="${big?700:500}" fill="#fff">${n}</text></g>`}).join('');
- const [ax,ay]=P(.03),[kx,ky]=P(.57);
- const land=[[ax-46,ay-6,'Gulabi Mahal','#9b1f4c',1],[ax-150,ay-90,'Sankat Mochan Temple','#c97a5a'],[ax-140,ay+12,'Banaras Hindu University','#c97a5a'],[kx-110,ky+4,'Kashi Vishwanath','#c97a5a',0,1]];
- const pins=land.map(([x,y,n,c,home,above])=>home?`<g><path d="M${x} ${y+16}c-12-14-16-20-16-28a16 16 0 0 1 32 0c0 8-4 14-16 28z" fill="${c}"/><circle cx="${x}" cy="${y-12}" r="6" fill="#ffd39a"/><text x="${x-24}" y="${y-2}" text-anchor="end" font-size="20" font-weight="700" fill="#5c0f2d" class="home">${n}</text></g>`:`<g><path d="M${x-9} ${y+8}V${y-2}q9-14 18 0V${y+8}z" fill="${c}"/><path d="M${x} ${y-12}v-6l5 2-5 2" fill="#f2a516"/><text x="${x}" y="${above?y-26:y+28}" text-anchor="middle" font-size="15" fill="#5c0f2d" class="mlab">${n}</text></g>`).join('');
- $('ghatMap').innerHTML=`<svg viewBox="0 0 640 700" aria-hidden="true"><rect width="640" height="700" fill="#f7d6df"/>
- <path d="${bank} L480 0 Q680 350 480 700Z" fill="#c2456e"/>
- <path d="M480 700 Q680 350 480 0 H640 V700Z" fill="#f2d3a0"/>
- <g stroke="#ffd39a" stroke-opacity=".5" stroke-width="2" fill="none"><path d="M470 610q20-4 40 0"/><path d="M500 400q20-4 40 0"/><path d="M490 230q20-4 40 0"/><path d="M450 90q20-4 40 0"/></g>
- <g class="drift slow"><path d="M470 300h44q-4 8-12 9h-20q-8-1-12-9z" fill="#3a0a1d"/><rect x="482" y="290" width="18" height="10" fill="#f2a516"/></g>
- <path d="${bank}" stroke="#a9506c" stroke-width="4" fill="none"/>${steps}${pins}
- <text x="616" y="360" font-size="16" fill="#8a5a2b" text-anchor="middle" transform="rotate(90 616 360)">Sand bank</text>
- <text x="470" y="540" font-size="22" font-style="italic" fill="#fde4ea" opacity=".85" transform="rotate(-72 470 540)">Ganga</text>
- <g transform="translate(600 40)"><circle r="24" fill="#fff" opacity=".8"/><path d="M0 -16 L7 6 L0 2 L-7 6Z" fill="#5c0f2d"/><text y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#5c0f2d">N</text></g>
- </svg>`}
 const GL=[['home','Assi Ghat','Our end of the river front, where the Assi stream meets the Ganga. The Subah-e-Banaras morning programme and an evening aarti are held here.'],
  ['','Tulsi Ghat','Named after the poet Tulsidas, who lived and wrote here.'],
  ['','Harishchandra Ghat','One of the two cremation ghats, named after the truthful king Harishchandra.'],
