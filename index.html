@@ -176,6 +176,15 @@ footer a{color:#fff}
 #askChips button,#askChips a{flex:none;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rose);background:transparent;color:var(--ink);font:500 15px Mukta,sans-serif;cursor:pointer}
 #askForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex:none}
 #askForm button{min-height:46px;padding:0 18px}
+#askTip{position:fixed;right:16px;bottom:80px;z-index:30;max-width:min(300px,calc(100vw - 32px));display:flex;align-items:flex-start;gap:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px #2a0f1b40;padding:6px}
+#askTip[hidden]{display:none}
+#askTip button{border:0;background:none;color:inherit;font:15px/1.4 Mukta,sans-serif;text-align:left;cursor:pointer;padding:8px}
+#askTip .x{font-size:22px;line-height:1;min-width:36px;min-height:36px}
+.kashi{margin:0}
+.kashi summary{cursor:pointer;font-weight:700;color:var(--rose);min-height:32px}
+:root[data-theme=dark] .kashi summary{color:#f59ab6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kashi summary{color:#f59ab6}}
+.kashi p{margin:.6em 0 0;font-size:15px}
 #ask .foot{font-size:12px;color:var(--soft);padding:0 16px 10px;margin:0;max-width:none}
 </style>
 <script type="application/ld+json">
@@ -394,6 +403,7 @@ footer a{color:#fff}
 </footer>
 
 <button class="btn" id="askBtn" type="button" aria-controls="ask" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="currentColor"/></svg>Ask Gulabi Mahal</button>
+<div id="askTip" hidden><button type="button" class="go">Namaste! Planning a stay in Varanasi? Ask me anything.</button><button type="button" class="x" aria-label="Dismiss">&times;</button></div>
 <section id="ask" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
   <div class="top"><b id="askTitle">Ask Gulabi Mahal<small>Quick answers about rooms, location and your stay</small></b><button type="button" id="askClose" aria-label="Close the assistant">&times;</button></div>
   <div id="askLog" aria-live="polite"></div>
@@ -532,6 +542,8 @@ const KB=[
  {k:['temple','temples','kashi vishwanath','vishwanath','sankat mochan','sankatmochan','mandir','darshan','walk','walks','old city','lanes','tour','guide','sightseeing','things to do','what to do'],
   a:()=>`${exp('Old city and temple walks')} Sankat Mochan Temple is about ${km('Sankat Mochan Temple')} away and Kashi Vishwanath Temple about ${km('Kashi Vishwanath Temple')}.`,acts:[['See experiences','#experiences']]},
  {k:['sarnath','buddha','buddhist','day trip','excursion'],a:()=>exp('Day trip to Sarnath')},
+ {k:['heritage stay','heritage property','heritage properties','heritage hotel','heritage home','what is heritage','why heritage'],w:2,a:()=>HERITAGE.join('\n\n')},
+ {k:['about varanasi','varanasi history','history of varanasi','kashi','banaras','benares','city history','about the city','old city history'],a:()=>KASHI.join('\n\n'),acts:[['See experiences','#experiences']]},
  {k:['history','heritage','old','haveli','building','house','courtyard','architecture','story','who are you'],a:'Gulabi Mahal is a family home turned guest house, believed by the family to be centuries old. Its walls are laid with surkhi, a brick-dust mortar, and finished in chuna lime plaster, which keeps the rooms cool. Arched rooms gather around a central courtyard, and we look after a small number of guests at a time.',acts:[['Read our story','#story']]},
  {k:['price','prices','rate','rates','tariff','cost','costs','charge','charges','how much','cheap','discount','offer','per night','budget','expensive'],faq:2,q:'How much does a room cost?',
   a:'We do not publish fixed rates, because they change with the season and festivals. Tell us your dates and we will reply with the rate for your stay.',acts:[['Plan my stay','@plan']]},
@@ -592,11 +604,33 @@ const finish=()=>{const t=stayText(plan),p=plan;
   f.onclick=()=>{$('fIn').value=p.a;$('fOut').value=p.b;$('fGuests').value=p.guests;$('fRoom').value=p.room;close(false);$('contact').scrollIntoView();$('fName').focus({preventScroll:true})};
   log.lastChild.querySelector('.acts').append(f);plan=null;chips()};
 
-const open=()=>{panel.hidden=false;openBtn.setAttribute('aria-expanded','true');
-  if(!log.childElementCount){say('bot','Namaste! I am the Gulabi Mahal assistant. Ask me about the rooms, how to reach us, boat rides or the aarti, or let me put your dates together for our team.');chips()}
-  $('askIn').focus()};
-const close=(refocus=true)=>{panel.hidden=true;openBtn.setAttribute('aria-expanded','false');if(refocus)openBtn.focus()};
-openBtn.onclick=open;$('askClose').onclick=()=>close();
+// The greeting carries a fold-out about Varanasi (owner, 20 Dec 2026).
+const KASHI=[
+ 'Varanasi, also called Kashi and Banaras, is one of the oldest living cities in the world. People have lived, prayed and traded here on the western bank of the Ganga for thousands of years. Mark Twain wrote that Benares is "older than history, older than tradition, older even than legend".',
+ 'The city is sacred to Lord Shiva. The Kashi Vishwanath Temple is one of the twelve Jyotirlingas, and pilgrims come from all over India to bathe in the Ganga and pray along more than eighty ghats, from Assi in the south to Adi Keshava in the north.',
+ 'Every evening lamps, bells and chants rise over the river at the Ganga aarti, and at dawn the ghats fill with bathers, boats and music. Just outside the city, at Sarnath, the Buddha gave his first sermon.',
+ 'Banaras is also a city of learning and craft: home to Banaras Hindu University, the poets Kabir and Tulsidas, the Banaras gharana of Hindustani music, and the handwoven Banarasi silk sari.'];
+const HERITAGE=[
+ 'A heritage property is an old building, such as a haveli, a palace or a family home, that has been cared for and opened to guests instead of being torn down and rebuilt. Its age, craftsmanship and story are the reason to stay, not something hidden behind modern finishes.',
+ 'Staying in one means living with the architecture as it was made: thick walls of traditional materials, arches, courtyards and carved wood, with modern comforts added around them. Because the rooms were built by hand, no two are quite the same in shape or size.',
+ 'Heritage homes are usually small and personal. You are looked after by the family or a small team who know the neighbourhood, and you feel the city around you rather than watching it from a tower.',
+ 'At Gulabi Mahal that means walls of surkhi mortar and chuna lime plaster that keep the rooms cool, arched rooms around a central courtyard, and a family home that has opened its doors to a few guests at a time.'];
+const fold=(title,paras)=>{const d=document.createElement('details'),s=document.createElement('summary');d.className='kashi';s.textContent=title;d.append(s,...paras.map(t=>{const p=document.createElement('p');p.textContent=t;return p}));return d};
+const greet=()=>{const d=fold('About Varanasi and its heritage',KASHI);
+  say('bot','Namaste, and welcome to Gulabi Mahal! I am here to help you plan your stay near Assi Ghat. Ask me about the rooms, how to reach us, boat rides or the aarti, or let me put your dates together for our team.');
+  say('bot','',null,d);
+  say('bot','',null,fold('What is a heritage stay?',HERITAGE));chips()};
+const open=(auto)=>{panel.hidden=false;openBtn.setAttribute('aria-expanded','true');
+  if(!log.childElementCount)greet();
+  if(auto!==true)$('askIn').focus()};
+const close=(refocus=true)=>{panel.hidden=true;openBtn.setAttribute('aria-expanded','false');try{sessionStorage.setItem('gmAskClosed','1')}catch(_){};if(refocus)openBtn.focus()};
+// Opens by itself a few seconds after arrival, once per visit; a guest who closed it is not asked again.
+// On phones the panel would cover the page, so they get a short greeting bubble beside the button instead.
+setTimeout(()=>{let closed=false;try{closed=!!sessionStorage.getItem('gmAskClosed')}catch(_){}
+  if(closed||!panel.hidden)return;
+  if(matchMedia('(max-width:520px)').matches){const t=$('askTip');t.hidden=false}else open(true)},3000);
+$('askTip').onclick=e=>{if(e.target.closest('.x')){$('askTip').hidden=true;try{sessionStorage.setItem('gmAskClosed','1')}catch(_){};return}$('askTip').hidden=true;open()};
+openBtn.onclick=()=>{$('askTip').hidden=true;open()};$('askClose').onclick=()=>close();
 panel.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('askIn').value;$('askIn').value='';ask(q)});
 
