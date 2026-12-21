@@ -10,7 +10,7 @@ A single static page for Gulabi Mahal Heritage Stay, B1/184 Assi Ghat, Varanasi.
 
 ## Enquiries
 
-The enquiry form posts to the CRM at `https://api.gi24x7.in/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
+The enquiry form posts to the hotel's own CRM (`crm/`) at `https://api.gi24x7.in/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
 
 ## Assistant
 
@@ -18,7 +18,7 @@ The enquiry form posts to the CRM at `https://api.gi24x7.in/api/leads` (the `CRM
 
 ## Live chat with the team
 
-"Talk to the team" checks the CRM (`GET /api/public/live-chat/status`). When someone is reachable it offers "Chat with our team now", which uses `POST /api/public/live-chat/start|poll|send|end`. The team answers on the CRM's Live Chats page or from their own WhatsApp (LIVE, TAKE C-101, END C-101). Set up on the CRM: Settings > Live chat (switch on), each person's WhatsApp number on the Live Chats page, and the Meta webhook `https://api.gi24x7.in/api/whatsapp/webhook`. WhatsApp, call and email are always offered as well.
+"Talk to the team" checks the Gulabi Mahal CRM (`GET /api/public/live-chat/status`). When live chat is switched on there and a team member has ticked "Available for chat", it offers "Chat with our team now", which uses `POST /api/public/live-chat/start|poll|send|end`. The team answers on the CRM's Live chats page. WhatsApp, call and email are always offered as well.
 
 ## Hosting
 
@@ -56,7 +56,7 @@ Starting rates per room per night (owner approved): Banaras Heritage Chamber ₹
 
 "Book now" and "Book this room" open a three-step booking dialog (dates, room, details). The request goes to the CRM as a lead (`event_type: "Hotel booking request"`, `metadata.intent: "booking_request"`, plus nights, arrival time and the rate shown). If the CRM cannot be reached, the guest gets the same request ready for WhatsApp or email. A stay is booked only once the team confirms it.
 
-**Live availability (for the CRM team).** The GI EVENTS CRM has no availability API today, so the dialog shows starting rates and "on request". When the CRM adds this route, the dialog uses it automatically, with no change to the site:
+**Live availability.** The Gulabi Mahal CRM (`crm/`) answers this route from its rooms, prices, blocked dates and confirmed bookings. Until the CRM is live, the dialog shows starting rates and "on request":
 
 ```
 GET https://api.gi24x7.in/api/public/stays/availability?property=gulabimahal&check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&guests=2
@@ -71,7 +71,7 @@ Room ids: ganga, court, banaras, deluxe, family. A room missing from the list, o
 - Hindi: `hi.html`, with hreflang links both ways. The booking dialog and assistant stay in English; the Hindi page books through WhatsApp with a Hindi message.
 - Booking references: each booking request gets a reference like `GM-270210-ABCD` (check-in date plus 4 random letters), shown to the guest, put in the WhatsApp/email text and sent as `metadata.booking_ref`. The browser keeps the guest's last 10 requests (reference, dates, room) in localStorage for `my-booking.html`.
 
-**My booking (`my-booking.html`), passwordless.** Until the CRM opens the routes below, the page says online sign-in is not open yet and offers change/add/cancel as ready-made WhatsApp messages, plus the requests sent from this browser. The GI EVENTS CRM today has an emailed sign-in link and Google sign-in for its own My Event portal (cookie scoped to `/api/customer`, links landing on the GI site), but no stay bookings, no WhatsApp codes and no change/cancel. Routes the CRM would need (all JSON, `property: "gulabimahal"`, rate-limited, codes stored hashed):
+**My booking (`my-booking.html`), passwordless.** Until the CRM opens the routes below, the page says online sign-in is not open yet and offers change/add/cancel as ready-made WhatsApp messages, plus the requests sent from this browser. The Gulabi Mahal CRM (`crm/`) provides these routes (sign-in is switched on in the CRM's Team & settings) (all JSON, `property: "gulabimahal"`, rate-limited, codes stored hashed):
 
 ```
 GET  /api/public/stays/sign-in                      -> {open:true|false}
@@ -90,4 +90,4 @@ Changes and cancellations are requests the team confirms; 401 sends the guest ba
 
 No third-party counter (owner, 21 Dec: use only our own CRM).
 
-**GI CRM visitor counter.** `visits.js` (on every page) can also send page views to the GI CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`, the same format as GestureIndia's `analytics.js`, plus `site: "gulabimahal"`). It is switched off (`ON = false`) because today the CRM counts every website as one: hotel visits would be added to GestureIndia's numbers, and `/` would be the same page for both. CRM changes needed before switching it on: (1) add the hotel's origins (https://gi24x7.in, later https://gulabimahal.com) to `ALLOWED_ORIGINS`; (2) store a site key per page view (from the `site` field or the request's Origin) in the `site_visitor_*` tables, and let the Website Visitors page pick the site. Then set `ON = true`. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.
+**Visitor counter.** `visits.js` (on every page) sends page views to the Gulabi Mahal CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`; see `crm/`). Only this website is counted there. It is switched off (`ON = false`) until the CRM is live at api.gi24x7.in; then set `ON = true`. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.

@@ -1,5 +1,5 @@
-/* Visitor count in the GI CRM (Website Visitors, POST /api/public/page-view and /still-here).
-   OFF until the CRM keeps each website's numbers apart and lists this site's origin (see README).
+/* Visitor count in the Gulabi Mahal CRM (Website visitors, POST /api/public/page-view and /still-here).
+   OFF until the CRM is live at api.gi24x7.in (see crm/README.md), then set ON = true.
    No cookie and nothing personal: the CRM receives the page path, the referring host and campaign tags. */
 (function () {
   var ON = false, API = 'https://api.gi24x7.in', SITE = 'gulabimahal';

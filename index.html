@@ -728,7 +728,7 @@ $('quickForm').addEventListener('submit',e=>{e.preventDefault();
   openBooking({a:$('qIn').value,b:$('qOut').value,guests:$('qGuests').value,room:$('qRoom').value||undefined})});
 
 const nice=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-// Enquiries also go to the team's CRM Leads desk (GI EVENTS engine on api.gi24x7.in, POST /api/leads).
+// Enquiries also go to the Gulabi Mahal CRM (crm/, on api.gi24x7.in, POST /api/leads).
 // Leave CRM_API empty to turn this off; WhatsApp and email always work without it.
 const CRM_API='https://api.gi24x7.in';
 const toCrm=async s=>{if(!CRM_API)return false;
@@ -865,9 +865,9 @@ const finish=()=>{const t=stayText(plan),p=plan;
   f.onclick=()=>{$('fIn').value=p.a;$('fOut').value=p.b;$('fGuests').value=p.guests;$('fRoom').value=p.room;close(false);$('contact').scrollIntoView();$('fName').focus({preventScroll:true})};
   log.lastChild.querySelector('.acts').append(f);plan=null;chips()};
 
-/* ===== Live chat with the team, on the GI EVENTS pattern =====
+/* ===== Live chat with the team (Gulabi Mahal CRM) =====
    Uses the CRM's public live chat routes (api.gi24x7.in). The team answers in the CRM's Live Chats page
-   or from their own WhatsApp (LIVE / TAKE / END, set up in the CRM). Offered only when the CRM says
+   (Gulabi Mahal CRM, Live chats page). Offered only when the CRM says
    someone is reachable; WhatsApp, call and email always stay. */
 const LIVE_KEY='gmLiveChat';let live=null,pollT=null;
 const chatKey=()=>{try{const k=sessionStorage.getItem('gmChatKey');if(k)return k}catch(_){}
