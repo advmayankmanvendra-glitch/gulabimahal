@@ -6,6 +6,9 @@ import { createApp } from './src/app.js';
 import { scheduleBackups } from './src/backup.js';
 
 const config = loadConfig();
+if (config.production && !process.env.GM_DATA_DIR && !process.env.GM_DB_PATH) {
+  console.warn('[data] GM_DATA_DIR is not set: the database is inside the app folder and may be lost on a redeploy. Set it to a private folder outside the app.');
+}
 const db = openDatabase(config.dbPath);
 ensureInitialAdmin(db, config.initialAdmin);
 if (!db.prepare('SELECT COUNT(*) n FROM staff').get().n) {
