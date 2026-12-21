@@ -85,3 +85,7 @@ POST /api/public/stays/sign-out           Bearer session
 ```
 
 Changes and cancellations are requests the team confirms; 401 sends the guest back to sign-in. The session token lives in sessionStorage only.
+
+## Visitor counts (added 21 Dec 2026)
+
+Every page loads GoatCounter (`https://gulabimahal.goatcounter.com/count`): cookie-free, no personal data, no backend needed. It counts only once the GoatCounter account with the code `gulabimahal` exists; until then the request fails quietly. Stats: https://gulabimahal.goatcounter.com. For reports through the API, create a key under the account menu → API and use `Authorization: Bearer <key>` on `/api/v0/stats/total` and `/api/v0/stats/hits`.
