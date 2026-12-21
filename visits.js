@@ -1,8 +1,8 @@
 /* Visitor count in the Gulabi Mahal CRM (Website visitors, POST /api/public/page-view and /still-here).
-   OFF until the CRM is live at api.gi24x7.in (see crm/README.md), then set ON = true.
+   OFF until the CRM is live at crm.gi24x7.in (see crm/README.md), then set ON = true.
    No cookie and nothing personal: the CRM receives the page path, the referring host and campaign tags. */
 (function () {
-  var ON = false, API = 'https://api.gi24x7.in', SITE = 'gulabimahal';
+  var ON = false, API = 'https://crm.gi24x7.in', SITE = 'gulabimahal';
   try { if (/[?&]gm_internal=1\b/.test(location.search)) localStorage.setItem('gmInternal', '1'); } catch (e) {}
   var internal = false; try { internal = localStorage.getItem('gmInternal') === '1'; } catch (e) {}
   if (!ON || internal || navigator.webdriver || /^(localhost|127\.)/.test(location.hostname)) return;

@@ -1,6 +1,6 @@
 # Gulabi Mahal CRM
 
-The hotel's own CRM: its own app, its own database and its own address (`https://api.gi24x7.in`).
+The hotel's own CRM: its own app, its own database and its own address (`https://crm.gi24x7.in`).
 It shares nothing with any other CRM or website. It was built from general ideas used in the GI EVENTS build
 (sign-in, leads desk, live chat, cookie-free visitor count, backups), written new for a hotel.
 
@@ -33,10 +33,10 @@ WhatsApp), payments, and channel managers (Booking.com, Airbnb). Booking-site gu
 
 Steps marked **(owner)** need the hPanel or domain login.
 
-1. **(owner) Create the subdomain.** hPanel > Domains (or Websites) > add `api.gi24x7.in` as a subdomain of gi24x7.in.
+1. **(owner) Create the subdomain.** hPanel > Domains (or Websites) > add `crm.gi24x7.in` as a subdomain of gi24x7.in.
    If gi24x7.in's DNS is not at Hostinger, add the record hPanel shows (an A record for `api`) where the DNS is held.
    Turn on the free SSL certificate for it.
-2. **(owner) Create a Node.js web app** for `api.gi24x7.in`: hPanel > Websites > Create site > **Web App** > domain `api.gi24x7.in` >
+2. **(owner) Create a Node.js web app** for `crm.gi24x7.in`: hPanel > Websites > Create site > **Web App** > domain `crm.gi24x7.in` >
    Import your Git repository > `gulabimahal`, branch `main`. Build settings: framework **Express** (or Other), Node **22.x**,
    package manager npm, entry file **`crm/server.js`**. The repository's top-level `package.json` installs the CRM's packages and
    `npm start` runs `crm/server.js`. A domain that is already a normal (Git/PHP) website can't be switched in place: remove that
@@ -44,15 +44,15 @@ Steps marked **(owner)** need the hPanel or domain login.
 3. **(owner) Environment variables** (same Node.js page), from `.env.example`:
    - `NODE_ENV=production`
    - `ALLOWED_ORIGINS=https://gi24x7.in,https://www.gi24x7.in` (add `https://gulabimahal.com,https://www.gulabimahal.com` when the site moves)
-   - `CRM_PUBLIC_URL=https://api.gi24x7.in`
-   - `GM_DATA_DIR` = a private folder outside `public_html`, for example `/home/<user>/domains/api.gi24x7.in/private`
+   - `CRM_PUBLIC_URL=https://crm.gi24x7.in`
+   - `GM_DATA_DIR` = a private folder outside `public_html`, for example `/home/<user>/domains/crm.gi24x7.in/private`
    - `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_PASSWORD` (10+ characters), `INITIAL_ADMIN_NAME`
    - optional email: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `ALERT_EMAILS`
-4. **(owner) Start the app**, open `https://api.gi24x7.in`, sign in, then **delete `INITIAL_ADMIN_PASSWORD`** from the variables and restart.
-   `https://api.gi24x7.in/api/health` should answer `{"ok":true}`.
+4. **(owner) Start the app**, open `https://crm.gi24x7.in`, sign in, then **delete `INITIAL_ADMIN_PASSWORD`** from the variables and restart.
+   `https://crm.gi24x7.in/api/health` should answer `{"ok":true}`.
 5. In the CRM: check room rates, add festival prices and blocked dates, add the team, switch on live chat and guest sign-in when ready.
 6. On the website: set `ON = true` in `visits.js` (visitor count). The enquiry form, booking dialog, availability, live chat and
-   My booking already call `https://api.gi24x7.in`.
+   My booking already call `https://crm.gi24x7.in`.
 7. Send one test booking from the website and confirm it in the CRM; check the calendar and the website's availability.
 
 Moving to gulabimahal.com later: add its origins to `ALLOWED_ORIGINS`, and (if the CRM moves too) change `CRM_PUBLIC_URL` and the

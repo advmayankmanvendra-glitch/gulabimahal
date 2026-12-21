@@ -728,9 +728,9 @@ $('quickForm').addEventListener('submit',e=>{e.preventDefault();
   openBooking({a:$('qIn').value,b:$('qOut').value,guests:$('qGuests').value,room:$('qRoom').value||undefined})});
 
 const nice=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
-// Enquiries also go to the Gulabi Mahal CRM (crm/, on api.gi24x7.in, POST /api/leads).
+// Enquiries also go to the Gulabi Mahal CRM (crm/, on crm.gi24x7.in, POST /api/leads).
 // Leave CRM_API empty to turn this off; WhatsApp and email always work without it.
-const CRM_API='https://api.gi24x7.in';
+const CRM_API='https://crm.gi24x7.in';
 const toCrm=async s=>{if(!CRM_API)return false;
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
     const q=new URLSearchParams(location.search),utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(q.get(k))utm[k]=q.get(k)});
@@ -866,7 +866,7 @@ const finish=()=>{const t=stayText(plan),p=plan;
   log.lastChild.querySelector('.acts').append(f);plan=null;chips()};
 
 /* ===== Live chat with the team (Gulabi Mahal CRM) =====
-   Uses the CRM's public live chat routes (api.gi24x7.in). The team answers in the CRM's Live Chats page
+   Uses the CRM's public live chat routes (crm.gi24x7.in). The team answers in the CRM's Live Chats page
    (Gulabi Mahal CRM, Live chats page). Offered only when the CRM says
    someone is reachable; WhatsApp, call and email always stay. */
 const LIVE_KEY='gmLiveChat';let live=null,pollT=null;

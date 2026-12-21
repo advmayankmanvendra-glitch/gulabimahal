@@ -10,7 +10,7 @@ A single static page for Gulabi Mahal Heritage Stay, B1/184 Assi Ghat, Varanasi.
 
 ## Enquiries
 
-The enquiry form posts to the hotel's own CRM (`crm/`) at `https://api.gi24x7.in/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
+The enquiry form posts to the hotel's own CRM (`crm/`) at `https://crm.gi24x7.in/api/leads` (the `CRM_API` constant in `index.html`; empty turns it off). If that fails, the guest still gets WhatsApp and email buttons. The CRM's `ALLOWED_ORIGINS` must list the site's address.
 
 ## Assistant
 
@@ -46,7 +46,7 @@ Validation: JavaScript/JSON syntax, executed generation of all eight day and fiv
 - `index.md`: the homepage as Markdown. `.htaccess` serves it for `Accept: text/markdown` and adds an RFC 8288 `Link` header (llms.txt, index.md, sitemap). Tested on Apache 2.4; Hostinger runs LiteSpeed, which reads the same rules.
 - Structured data in the homepage head is static: WebSite, WebPage, Organization, LodgingBusiness (rooms as HotelRoom, experiences as Service offers) and FAQPage. If FAQ answers change in the KB, update the FAQPage block too.
 - WebMCP: the page registers `get_property_info`, `ask_gulabi_mahal` and `prepare_stay_enquiry` with `navigator.modelContext` when a browser offers it, and the enquiry form carries `toolname`/`tooldescription`. Nothing is sent without the guest pressing Send.
-- No MCP Server Card: there is no MCP server to describe yet. If the CRM at api.gi24x7.in gets one, publish `/.well-known/mcp/server-card.json` pointing at it.
+- No MCP Server Card: there is no MCP server to describe yet. If the CRM at crm.gi24x7.in gets one, publish `/.well-known/mcp/server-card.json` pointing at it.
 
 **Domain:** these files use `https://gi24x7.in`. When the site moves to gulabimahal.com, replace it in `index.html` (canonical, og:url, JSON-LD), `about.html`, `contact.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `llms.txt` and `index.md`.
 
@@ -59,7 +59,7 @@ Starting rates per room per night (owner approved): Banaras Heritage Chamber ₹
 **Live availability.** The Gulabi Mahal CRM (`crm/`) answers this route from its rooms, prices, blocked dates and confirmed bookings. Until the CRM is live, the dialog shows starting rates and "on request":
 
 ```
-GET https://api.gi24x7.in/api/public/stays/availability?property=gulabimahal&check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&guests=2
+GET https://crm.gi24x7.in/api/public/stays/availability?property=gulabimahal&check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&guests=2
 200 {"rooms":[{"id":"ganga","available":true,"nightly_rate":10000,"currency":"INR"}, {"id":"court","available":false}, ...]}
 ```
 
@@ -90,4 +90,4 @@ Changes and cancellations are requests the team confirms; 401 sends the guest ba
 
 No third-party counter (owner, 21 Dec: use only our own CRM).
 
-**Visitor counter.** `visits.js` (on every page) sends page views to the Gulabi Mahal CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`; see `crm/`). Only this website is counted there. It is switched off (`ON = false`) until the CRM is live at api.gi24x7.in; then set `ON = true`. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.
+**Visitor counter.** `visits.js` (on every page) sends page views to the Gulabi Mahal CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`; see `crm/`). Only this website is counted there. It is switched off (`ON = false`) until the CRM is live at crm.gi24x7.in; then set `ON = true`. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.
