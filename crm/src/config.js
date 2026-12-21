@@ -28,6 +28,7 @@ export function loadConfig(env = process.env) {
       from: env.MAIL_FROM || env.SMTP_USER || '',
     } : null,
     alertEmails: list(env.ALERT_EMAILS),
+    geoLookup: String(env.GEO_LOOKUP || 'on').toLowerCase() !== 'off',
     initialAdmin: env.INITIAL_ADMIN_USERNAME && env.INITIAL_ADMIN_PASSWORD
       ? { username: env.INITIAL_ADMIN_USERNAME, password: env.INITIAL_ADMIN_PASSWORD, name: env.INITIAL_ADMIN_NAME || 'Administrator' }
       : null,

@@ -10,7 +10,8 @@ export async function start(overrides = {}) {
   const config = { ...loadConfig({ NODE_ENV: 'test' }), publicUrl: 'http://127.0.0.1', backupDir: '/tmp/gm-crm-test-backups', ...overrides };
   const sent = [];
   const mailer = { configured: true, send: async m => { sent.push(m); return true; } };
-  const app = createApp({ db, config: { ...config, alertEmails: ['team@example.com'] }, mailer, log: { log() {}, error() {}, warn() {} } });
+  const geo = overrides.geo || null;
+  const app = createApp({ db, config: { ...config, alertEmails: ['team@example.com'] }, mailer, geo, log: { log() {}, error() {}, warn() {} } });
   const server = await new Promise(r => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   createStaff(db, { username: 'owner', name: 'Owner Person', role: 'admin', password: 'correct horse battery' });

@@ -21,7 +21,7 @@ export function ensureInitialAdmin(db, initial, log = console) {
   const count = db.prepare('SELECT COUNT(*) n FROM staff').get().n;
   if (count || !initial) return false;
   createStaff(db, { ...initial, role: 'admin' });
-  log.log(`[auth] Created the first administrator "${initial.username}". Remove INITIAL_ADMIN_PASSWORD from the settings now.`);
+  log.log(`[auth] Created the first administrator "${initial.username}". It is used only this once; change your password after signing in.`);
   return true;
 }
 
