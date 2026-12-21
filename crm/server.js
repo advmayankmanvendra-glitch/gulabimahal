@@ -1,0 +1,23 @@
+// Start the Gulabi Mahal CRM. On Hostinger this file is the Node.js app's entry file.
+import { loadConfig } from './src/config.js';
+import { openDatabase } from './src/db.js';
+import { ensureInitialAdmin } from './src/auth.js';
+import { createApp } from './src/app.js';
+import { scheduleBackups } from './src/backup.js';
+
+const config = loadConfig();
+const db = openDatabase(config.dbPath);
+ensureInitialAdmin(db, config.initialAdmin);
+if (!db.prepare('SELECT COUNT(*) n FROM staff').get().n) {
+  console.warn('[auth] No team members yet. Set INITIAL_ADMIN_USERNAME and INITIAL_ADMIN_PASSWORD, or run npm run admin:create.');
+}
+scheduleBackups(db, config.backupDir, config.backupKeep);
+
+const app = createApp({ db, config });
+const server = app.listen(config.port, () => {
+  console.log(`[gulabimahal-crm] Listening on port ${config.port}. Allowed websites: ${config.allowedOrigins.join(', ')}`);
+  if (!config.smtp) console.warn('[mail] SMTP is not set: no alert emails or guest sign-in codes will be sent.');
+});
+const stop = () => { server.close(() => { db.close(); process.exit(0); }); setTimeout(() => process.exit(0), 5000).unref(); };
+process.on('SIGTERM', stop);
+process.on('SIGINT', stop);

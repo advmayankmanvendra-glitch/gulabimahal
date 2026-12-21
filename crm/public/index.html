@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gulabi Mahal CRM</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<section id="signin" class="signin" hidden>
+  <form id="signinForm" class="card narrow">
+    <h1>Gulabi Mahal CRM</h1>
+    <p class="muted">Heritage Stay team sign-in</p>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Sign in</button>
+    <p id="signinMsg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" hidden>
+  <header class="top">
+    <strong class="brand">Gulabi Mahal CRM</strong>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#enquiries">Enquiries &amp; bookings</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#rooms">Rooms &amp; prices</a>
+      <a href="#chats">Live chats <span id="chatBadge" class="badge" hidden></span></a>
+      <a href="#visitors">Website visitors</a>
+      <a href="#admin" data-admin>Team &amp; settings</a>
+    </nav>
+    <div class="me">
+      <label class="switch" title="Visitors can start a live chat while you are available"><input type="checkbox" id="availableBox"> Available for chat</label>
+      <span id="meName"></span>
+      <button class="btn ghost small" id="signOut" type="button">Sign out</button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+</body>
+</html>
