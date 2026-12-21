@@ -36,9 +36,11 @@ Steps marked **(owner)** need the hPanel or domain login.
 1. **(owner) Create the subdomain.** hPanel > Domains (or Websites) > add `api.gi24x7.in` as a subdomain of gi24x7.in.
    If gi24x7.in's DNS is not at Hostinger, add the record hPanel shows (an A record for `api`) where the DNS is held.
    Turn on the free SSL certificate for it.
-2. **(owner) Create a Node.js app** for `api.gi24x7.in` (hPanel > Websites > Node.js, on a plan that includes Node.js apps).
-   Node version 20 or newer, entry file `server.js`, start command `npm start`. Deploy this folder (from its own GitHub
-   repository, or by uploading the folder without `node_modules`). Hostinger runs `npm install`.
+2. **(owner) Create a Node.js web app** for `api.gi24x7.in`: hPanel > Websites > Create site > **Web App** > domain `api.gi24x7.in` >
+   Import your Git repository > `gulabimahal`, branch `main`. Build settings: framework **Express** (or Other), Node **22.x**,
+   package manager npm, entry file **`crm/server.js`**. The repository's top-level `package.json` installs the CRM's packages and
+   `npm start` runs `crm/server.js`. A domain that is already a normal (Git/PHP) website can't be switched in place: remove that
+   website first (it only holds a copy of the site), then create the Web App with the same domain.
 3. **(owner) Environment variables** (same Node.js page), from `.env.example`:
    - `NODE_ENV=production`
    - `ALLOWED_ORIGINS=https://gi24x7.in,https://www.gi24x7.in` (add `https://gulabimahal.com,https://www.gulabimahal.com` when the site moves)
