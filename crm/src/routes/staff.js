@@ -14,7 +14,7 @@ const STATUSES = Object.keys(STATUS_LABELS);
 const bad = (res, error, status = 400) => res.status(status).json({ error });
 const PAGE = 20;
 
-export function staffRoutes({ db, config, counter }) {
+export function staffRoutes({ db, config, counter, geo }) {
   const r = express.Router();
   const secure = config.production;
   const auth = requireStaff(db);
@@ -317,7 +317,7 @@ export function staffRoutes({ db, config, counter }) {
   });
 
   // ---------- Website visitors ----------
-  r.get('/api/staff/visitors', auth, (req, res) => res.json({ ...visitorSummary(db, 30), active_now: counter.activeNow() }));
+  r.get('/api/staff/visitors', auth, (req, res) => res.json({ ...visitorSummary(db, 30), active_now: counter.activeNow(), locations_on: !!geo?.ready }));
 
   // ---------- Settings and team (administrators) ----------
   r.get('/api/staff/settings', auth, requireAdmin, (req, res) => {

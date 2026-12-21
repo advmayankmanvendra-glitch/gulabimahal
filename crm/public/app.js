@@ -46,6 +46,22 @@ $('signinForm').addEventListener('submit', async e => {
 });
 $('signOut').onclick = async () => { try { await api('/logout', { method: 'POST', body: {} }); } catch (_) {} ME = null; showSignIn(); };
 
+/* ---------- Change my own password ---------- */
+$('myPassword').onclick = () => {
+  const dlg = h('dialog'), m = msgLine();
+  const f = h('form', {},
+    h('button', { class: 'btn ghost small close', type: 'button', onclick: () => dlg.close() }, 'Close'),
+    h('h2', {}, 'Change your password'),
+    field('Current password', h('input', { type: 'password', name: 'current', required: true, autocomplete: 'current-password' })),
+    field('New password (10+ characters)', h('input', { type: 'password', name: 'password', required: true, minlength: 10, autocomplete: 'new-password' })),
+    h('button', { class: 'btn', type: 'submit' }, 'Change password'), m);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    try { await api('/me/password', { method: 'POST', body: formData(f) }); f.reset(); done(m, 'Password changed. Other devices are signed out.'); } catch (err) { fail(m, err); }
+  });
+  dlg.append(f); document.body.append(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.showModal();
+};
+
 /* ---------- Available for chat (heartbeat every minute while ticked) ---------- */
 let beat = null;
 const setAvailable = async on => {
@@ -308,6 +324,11 @@ screens.visitors = async view => {
       h('p', { class: 'muted' }, `${nice(days30[0].day)} to ${nice(days30[29].day)}${d.daily.length ? '' : '. No visits counted yet.'}`)),
     h('div', { class: 'grid2' },
       h('div', { class: 'card' }, h('h3', {}, 'Top pages'), h('table', {}, h('tbody', {}, d.top_pages.map(p => h('tr', {}, h('td', {}, p.page), h('td', {}, p.views)))))),
+      h('div', { class: 'card' }, h('h3', {}, 'Countries'), d.countries.length ? h('table', {}, h('tbody', {}, d.countries.map(c => h('tr', {}, h('td', {}, c.country), h('td', {}, c.visitors)))))
+        : h('p', { class: 'muted' }, d.locations_on ? 'No visitors counted yet.' : 'Locations are starting up (the place file downloads once a month).')),
+      h('div', { class: 'card' }, h('h3', {}, 'Cities'), d.places.length ? h('table', {}, h('tbody', {}, d.places.map(c => h('tr', {}, h('td', {}, [c.city, c.region, c.country].filter(Boolean).join(', ')), h('td', {}, c.visitors)))))
+        : h('p', { class: 'muted' }, 'No cities yet.'),
+        h('p', { class: 'muted' }, 'Places are approximate, worked out from the visitor\'s internet address on our server. The address itself is never kept. IP to City Lite by ', h('a', { href: 'https://db-ip.com', target: '_blank', rel: 'noopener' }, 'DB-IP'), ' (CC BY 4.0).')),
       h('div', { class: 'card' }, h('h3', {}, 'Where visitors came from'), h('table', {}, h('tbody', {}, d.sources.map(s => h('tr', {}, h('td', {}, s.source === 'direct' ? 'Typed the address or a bookmark' : s.source.replace(/^tag:/, 'Campaign tag: ')), h('td', {}, s.visitors))))))));
   // Bar heights are set from script (the page's security policy allows no inline styles).
   view.querySelectorAll('.bars span').forEach(s => { s.style.height = (Number(s.dataset.h) / max * 100) + '%'; });

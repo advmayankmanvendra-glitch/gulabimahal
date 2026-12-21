@@ -23,7 +23,7 @@ export function sourceOf(body, ownHosts) {
   return host;
 }
 
-export function createVisitorCounter(db, { ownHosts = [] } = {}) {
+export function createVisitorCounter(db, { ownHosts = [], geo = null } = {}) {
   const saltFor = day => {
     const row = db.prepare('SELECT salt FROM visitor_salt WHERE day = ?').get(day);
     if (row) return row.salt;
@@ -47,6 +47,13 @@ export function createVisitorCounter(db, { ownHosts = [] } = {}) {
     db.prepare(`INSERT INTO visitor_pages (day, page, views) VALUES (?, ?, 1) ON CONFLICT(day, page) DO UPDATE SET views = views + 1`)
       .run(day, known || pages < 300 ? page : '(other pages)');
     if (isNew) {
+      // Place from the address, looked up in memory only; the address itself is never kept.
+      const place = geo?.lookup(ip);
+      const pc = db.prepare('SELECT COUNT(*) n FROM visitor_places WHERE day = ?').get(day).n;
+      const p = place ? [text(place.country, 60), text(place.region, 80), text(place.city, 80)] : ['Unknown', '', ''];
+      const knownPlace = db.prepare('SELECT 1 FROM visitor_places WHERE day = ? AND country = ? AND region = ? AND city = ?').get(day, ...p);
+      db.prepare(`INSERT INTO visitor_places (day, country, region, city, visitors) VALUES (?, ?, ?, ?, 1)
+        ON CONFLICT(day, country, region, city) DO UPDATE SET visitors = visitors + 1`).run(day, ...(knownPlace || pc < 500 ? p : ['Other places', '', '']));
       db.prepare(`INSERT INTO visitor_sources (day, source, visitors) VALUES (?, ?, 1) ON CONFLICT(day, source) DO UPDATE SET visitors = visitors + 1`)
         .run(day, sourceOf(body, ownHosts));
     }
@@ -89,6 +96,9 @@ export function visitorSummary(db, days = 30) {
     last_30: { visitors: sum(daily, 'visitors'), page_views: sum(daily, 'page_views'), phone: sum(daily, 'phone'), computer: sum(daily, 'computer') },
     daily,
     top_pages: db.prepare('SELECT page, SUM(views) views FROM visitor_pages WHERE day >= ? GROUP BY page ORDER BY views DESC LIMIT 15').all(from),
+    countries: db.prepare('SELECT country, SUM(visitors) visitors FROM visitor_places WHERE day >= ? GROUP BY country ORDER BY visitors DESC LIMIT 20').all(from),
+    places: db.prepare(`SELECT city, region, country, SUM(visitors) visitors FROM visitor_places WHERE day >= ? AND city <> ''
+      GROUP BY country, region, city ORDER BY visitors DESC LIMIT 25`).all(from),
     sources: db.prepare('SELECT source, SUM(visitors) visitors FROM visitor_sources WHERE day >= ? GROUP BY source ORDER BY visitors DESC LIMIT 15').all(from),
   };
 }

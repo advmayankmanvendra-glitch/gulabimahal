@@ -90,4 +90,4 @@ Changes and cancellations are requests the team confirms; 401 sends the guest ba
 
 No third-party counter (owner, 21 Dec: use only our own CRM).
 
-**Visitor counter.** `visits.js` (on every page) sends page views to the Gulabi Mahal CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`; see `crm/`). Only this website is counted there. It is switched off (`ON = false`) until the CRM is live at crm.gi24x7.in; then set `ON = true`. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.
+**Visitor counter.** `visits.js` (on every page) sends page views to the Gulabi Mahal CRM's own cookie-free counter (`POST /api/public/page-view`, `/api/public/still-here`; see `crm/`). Only this website is counted there. It is on (`ON = true`, since 21 Dec 2026). The CRM also shows approximate visitor places (country, state, city) from a free place file on its own server; the visitor's address is never stored. Team devices: open any page once with `?gm_internal=1` to stop counting that browser.

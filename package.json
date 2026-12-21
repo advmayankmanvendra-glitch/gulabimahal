@@ -4,7 +4,9 @@
   "description": "Gulabi Mahal Heritage Stay. The website is static files; this file only lets a Hostinger Node.js web app start the hotel's CRM (crm/server.js).",
   "type": "module",
   "main": "crm/server.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node crm/server.js",
     "test": "cd crm && node --test test/*.test.js"
@@ -13,6 +15,7 @@
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^11.7.0",
     "express": "^4.21.0",
+    "maxmind": "^5.1.1",
     "nodemailer": "^7.0.0"
   }
 }

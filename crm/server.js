@@ -4,6 +4,8 @@ import { openDatabase } from './src/db.js';
 import { ensureInitialAdmin } from './src/auth.js';
 import { createApp } from './src/app.js';
 import { scheduleBackups } from './src/backup.js';
+import { createGeo } from './src/geo.js';
+import path from 'node:path';
 
 const config = loadConfig();
 if (config.production && !process.env.GM_DATA_DIR && !process.env.GM_DB_PATH) {
@@ -16,7 +18,9 @@ if (!db.prepare('SELECT COUNT(*) n FROM staff').get().n) {
 }
 scheduleBackups(db, config.backupDir, config.backupKeep);
 
-const app = createApp({ db, config });
+const geo = createGeo({ dir: path.join(config.dataDir, 'geo'), enabled: config.geoLookup });
+geo.start();
+const app = createApp({ db, config, geo });
 const server = app.listen(config.port, () => {
   console.log(`[gulabimahal-crm] Listening on port ${config.port}. Allowed websites: ${config.allowedOrigins.join(', ')}`);
   if (!config.smtp) console.warn('[mail] SMTP is not set: no alert emails or guest sign-in codes will be sent.');

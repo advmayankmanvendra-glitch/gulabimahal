@@ -194,3 +194,41 @@ test('team sign-in, roles and writes from other addresses', async () => {
     assert.equal((await t.call('/api/staff/me', { cookie, origin: null })).status, 401);
   } finally { t.stop(); }
 });
+
+test('visitor places: counted per new visitor from a lookup, address never stored', async () => {
+  const seen = [];
+  const geo = { ready: true, lookup: ip => { seen.push(ip); return { country: 'India', region: 'Uttar Pradesh', city: 'Varanasi' }; } };
+  const t = await start({ geo });
+  try {
+    const ua = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome' };
+    await t.call('/api/public/page-view', { method: 'POST', body: { page: '/' }, headers: ua });
+    await t.call('/api/public/page-view', { method: 'POST', body: { page: '/guides' }, headers: ua });
+    const cookie = await t.login();
+    const v = await t.call('/api/staff/visitors', { cookie, origin: null });
+    assert.deepEqual(v.json.countries, [{ country: 'India', visitors: 1 }]);
+    assert.deepEqual(v.json.places, [{ city: 'Varanasi', region: 'Uttar Pradesh', country: 'India', visitors: 1 }]);
+    assert.equal(v.json.locations_on, true);
+    assert.equal(seen.length, 1, 'looked up once, for the new visitor only');
+    const dump = JSON.stringify(t.db.prepare("SELECT * FROM visitor_places").all()) + JSON.stringify(t.db.prepare("SELECT * FROM visitor_days").all());
+    assert.ok(!dump.includes(seen[0]), 'no address in stored rows');
+  } finally { t.stop(); }
+});
+
+test('geo: DB-IP style records become a place', async () => {
+  const { placeFrom } = await import('../src/geo.js');
+  assert.deepEqual(placeFrom({ city: { names: { en: 'Varanasi' } }, subdivisions: [{ names: { en: 'Uttar Pradesh' } }], country: { names: { en: 'India' } } }),
+    { country: 'India', region: 'Uttar Pradesh', city: 'Varanasi' });
+  assert.equal(placeFrom(null), null);
+  assert.equal(placeFrom({}), null);
+});
+
+test('a team member can change their own password', async () => {
+  const t = await start();
+  try {
+    const cookie = await t.login();
+    assert.equal((await t.call('/api/staff/me/password', { method: 'POST', body: { current: 'wrong one!!', password: 'brand new password' }, cookie, origin: null })).status, 400);
+    assert.equal((await t.call('/api/staff/me/password', { method: 'POST', body: { current: 'correct horse battery', password: 'brand new password' }, cookie, origin: null })).status, 200);
+    assert.equal(await t.login('owner', 'correct horse battery'), '');
+    assert.match(await t.login('owner', 'brand new password'), /^gm_staff=/);
+  } finally { t.stop(); }
+});

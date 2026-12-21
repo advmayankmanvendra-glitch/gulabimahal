@@ -12,7 +12,7 @@ It shares nothing with any other CRM or website. It was built from general ideas
 | Calendar | 21 days of rooms × nights: confirmed stays and blocked dates | |
 | Rooms & prices | "from" rate per room, most guests, offered on/off (administrators); festival and season prices (% extra or a fixed rate); blocked dates | `GET /api/public/stays/availability` |
 | Live chats | "Available for chat" tick, waiting chats, take, reply, end; a chat nobody takes ends as missed | `/api/public/live-chat/status, start, poll, send, end` |
-| Website visitors | today, yesterday, 7 and 30 days, 30-day bars, top pages, where visitors came from, phones vs computers, browsing now. No cookies, nothing that identifies anyone | `POST /api/public/page-view`, `/api/public/still-here` (`visits.js`) |
+| Website visitors | today, yesterday, 7 and 30 days, 30-day bars, top pages, where visitors came from, countries and cities, phones vs computers, browsing now. No cookies, nothing that identifies anyone | `POST /api/public/page-view`, `/api/public/still-here` (`visits.js`) |
 | My booking | guests' change and cancel requests, which the team confirms | `/api/public/stays/sign-in…`, `/bookings…` (booking reference + phone; or an emailed code once SMTP is set) |
 | Team & settings | team members (administrator or team member), live chat and guest sign-in switches, backup download | |
 
@@ -23,6 +23,7 @@ Rules built in:
 - Only the addresses in `ALLOWED_ORIGINS` can send enquiries, chats and counts from a browser.
 - Guests' change and cancel requests are requests: the team confirms them; nothing changes by itself.
 - Team passwords are stored as bcrypt hashes; sessions, chat keys and guest codes are stored only as hashes.
+- Visitor places: the CRM downloads DB-IP's free "IP to City Lite" file (CC BY 4.0) once a month into `GM_DATA_DIR/geo` and looks each new visitor's address up in memory; only daily counts per place are kept, never the address. `GEO_LOOKUP=off` switches it off.
 - Daily database copy in `GM_DATA_DIR/backups` (14 kept), plus "Download a backup now" for administrators.
 
 Not in this first version: WhatsApp messages from the CRM (sign-in codes by WhatsApp, answering chats from

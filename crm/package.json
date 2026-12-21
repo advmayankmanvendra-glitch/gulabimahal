@@ -5,7 +5,9 @@
   "description": "Gulabi Mahal Heritage Stay CRM: enquiries, bookings, rooms, live chat and visitor count for the hotel website.",
   "type": "module",
   "main": "server.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
@@ -16,6 +18,7 @@
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^11.7.0",
     "express": "^4.21.0",
+    "maxmind": "^5.1.1",
     "nodemailer": "^7.0.0"
   }
 }

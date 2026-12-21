@@ -10,13 +10,13 @@ import { createMailer } from './mail.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export function createApp({ db, config, mailer = createMailer(config.smtp), log = console }) {
+export function createApp({ db, config, mailer = createMailer(config.smtp), geo = null, log = console }) {
   const app = express();
   app.disable('x-powered-by');
   if (config.trustProxy) app.set('trust proxy', /^\d+$/.test(config.trustProxy) ? Number(config.trustProxy) : config.trustProxy);
 
   const ownHosts = config.allowedOrigins.map(o => { try { return new URL(o).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter(Boolean);
-  const counter = createVisitorCounter(db, { ownHosts });
+  const counter = createVisitorCounter(db, { ownHosts, geo });
   const timer = setInterval(() => { try { counter.tidy(); expireChats(db); } catch (err) { log.error('[tidy]', err?.message || err); } }, 60e3);
   timer.unref();
   app.locals.stop = () => clearInterval(timer);
@@ -58,7 +58,7 @@ export function createApp({ db, config, mailer = createMailer(config.smtp), log 
 
   app.get('/api/health', (req, res) => { db.prepare('SELECT 1').get(); res.json({ ok: true, service: 'gulabimahal-crm' }); });
   app.use(publicRoutes({ db, mailer, alertEmails: config.alertEmails, counter, log }));
-  app.use(staffRoutes({ db, config, counter }));
+  app.use(staffRoutes({ db, config, counter, geo }));
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
   // The team's screens.
